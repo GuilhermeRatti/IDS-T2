@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obesity"
+version = "0.1.0"
+description = "Classificador de níveis de IMC com dados NHANES (CDC/EUA) - Projeto Final de Ciência de Dados (UFES)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas>=2.2",
+    "pyarrow",
+    "requests",
+    "beautifulsoup4",
+    "lxml",
+    "matplotlib",
+    "scipy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# Fase de modelagem (ainda não usada): pip install -e ".[modeling]"
+modeling = ["scikit-learn"]
+# Random forest na GPU (RAPIDS cuML, CUDA 12; roda em driver CUDA 12.x ou 13.x): pip install -e ".[modeling,gpu]"
+gpu = ["cuml-cu12"]
+
+[project.scripts]
+obesity = "obesity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
