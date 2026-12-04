@@ -15,7 +15,7 @@ uv venv .venv && uv pip install -e ".[dev]"     # ou: python -m venv .venv && .v
 .venv/bin/obesity all                            # baixa ~250 MB do CDC, monta a base e gera o relatório (menos de 1 min)
 ```
 
-Para os modelos: `pip install -e ".[modeling]"` (scikit-learn). Com GPU NVIDIA, `pip install -e ".[modeling,gpu]"` instala o cuML.
+Para os modelos: `pip install -e ".[modeling]"` (scikit-learn, seaborn). Com GPU NVIDIA, `pip install -e ".[modeling,gpu]"` instala o cuML (o SVM roda na GPU). Rede neural: PyTorch, instalado com `uv pip install torch --index-url https://download.pytorch.org/whl/cu129` (mantém o CUDA 12 do cuML).
 
 Depois abra **`reports/data_overview.html`** no navegador: é a "cara dos dados" (amostra de participantes decodificada,
 catálogo de variáveis, distribuições, relação com o IMC, valores ausentes e checagens de qualidade).
@@ -27,8 +27,16 @@ O relatório abre no **tema escuro**; o botão no canto superior direito alterna
 | `obesity build` | junta os módulos, limpa, cria features e alvos → `data/processed/nhanes_adults.parquet` |
 | `obesity report` | gera `reports/data_overview.html` e `reports/figures/*.png` |
 | `obesity explain DBQ700` | mostra o que a variável significa e seus códigos oficiais |
-| `obesity rf` | random forest (GPU se houver) vs baselines, K-fold estratificado → métricas por fold em `reports/cv/` |
+| `obesity split` | sorteia, **uma única vez e sem seed**, teste (30%) + 5 folds no treino (70%) → `data/splits/split.csv` |
+| `obesity cv` | treina cada configuração de cada modelo (`models/grids.py`) nos 5 folds → `data/experiments/<conjunto>/cv/` (pula as já feitas) |
+| `obesity test` | **uma única vez, no fim**: melhor configuração de cada modelo (F1 macro médio), treino nos 70%, avaliação nos 30% → `data/experiments/<conjunto>/test/` (recusa com a grade incompleta ou se já tiver rodado) |
+| `obesity analyze` | boxplots (seaborn) + Friedman/Wilcoxon; no teste: F1, matrizes de confusão e McNemar → `reports/experiments/<conjunto>/` |
+| `obesity shap` | SHAP dos modelos finais (já avaliados no teste) em 1.000 pessoas do teste: importância de cada variável por classe → `reports/experiments/<conjunto>/figures/shap_<modelo>.png` |
 | `python -m pytest -q` | roda os testes |
+
+`cv`, `test`, `shap` e `analyze` aceitam `--features full|controllable` (padrão `full`): cada conjunto de variáveis (`spec.FEATURE_SETS`) é uma
+bateria separada, com a mesma divisão e a mesma grade. `controllable` usa só hábitos que a pessoa controla (alimentação, atividade física,
+sono, tabaco e álcool).
 
 ## Usando os dados em código
 

@@ -20,10 +20,15 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
-# Fase de modelagem (ainda não usada): pip install -e ".[modeling]"
-modeling = ["scikit-learn"]
-# Random forest na GPU (RAPIDS cuML, CUDA 12; roda em driver CUDA 12.x ou 13.x): pip install -e ".[modeling,gpu]"
+# Modelagem (experimentos, boxplots): pip install -e ".[modeling]"
+modeling = ["scikit-learn", "seaborn", "joblib"]
+# SVM (e random forest) na GPU (RAPIDS cuML, CUDA 12; roda em driver CUDA 12.x ou 13.x): pip install -e ".[modeling,gpu]"
 gpu = ["cuml-cu12"]
+# Rede neural (PyTorch). Para não trocar o CUDA 12 do cuML, instale a versão cu129:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu129
+nn = ["torch"]
+# Explicação dos modelos finais (obesity shap): pip install -e ".[explain]"
+explain = ["shap"]
 
 [project.scripts]
 obesity = "obesity.cli:main"

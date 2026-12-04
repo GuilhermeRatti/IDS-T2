@@ -161,7 +161,7 @@ def _section_base(log: dict) -> str:
 def _section_sample(df: pd.DataFrame, book: dict, n: int = 5) -> str:
     cols = spec.feature_names()
     pool = df[df[cols].isna().sum(axis=1) <= 3]  # linhas "completas", para a amostra ser informativa
-    sample = pool.sample(n, random_state=7).reset_index(drop=True)
+    sample = pool.sample(n).reset_index(drop=True)  # sem seed (regra da equipe): a amostra muda a cada relatório
     headers = ["Variável", "Descrição", *[f"SEQN {r.SEQN}" for r in sample.itertuples()]]
     rows: list = []
     for group, label in spec.GROUP_LABELS.items():

@@ -311,3 +311,131 @@ def correlation_heatmap(df: pd.DataFrame):
     cb.ax.tick_params(length=0, labelsize=8)
     fig.tight_layout()
     return fig
+
+
+# ---------------------------------------------------------------------------------------------
+# Experimentos (validação cruzada e teste)
+# ---------------------------------------------------------------------------------------------
+
+
+def score_boxplot(
+    per_fold: pd.DataFrame,
+    *,
+    group: str,
+    metric: str,
+    order: list[str],
+    labels: dict[str, str] | None = None,
+    highlight: str | None = None,
+    title: str = "",
+    ylabel: str = "",
+    rotate: bool = False,
+):
+    """Boxplot (seaborn) de uma métrica por grupo, com os folds como pontos.
+
+    `rotate=True` (muitos grupos): rótulos de uma linha girados 90° e caixas mais estreitas.
+
+    Serve aos dois usos: configurações de um modelo (intra-modelo) e melhor configuração de cada modelo
+    (inter-modelo). `highlight` pinta um grupo (a maior média) de azul; os outros ficam neutros.
+    `overlay` marca um valor extra por grupo (o resultado no teste) com um losango.
+    """
+    import seaborn as sns  # dependência da modelagem (extra "modeling"); o relatório de exploração não precisa dela
+
+    labels = labels or {}
+    colors = {g: st.BLUE if g == highlight else st.INK_2 for g in order}
+    fig, ax = plt.subplots(figsize=(max(3.4, (0.3 if rotate else 0.72) * len(order) + 1.3), 3.6))
+    common = {"data": per_fold, "x": group, "y": metric, "order": order, "hue": group, "hue_order": order,
+              "palette": colors, "legend": False, "ax": ax}
+    sns.boxplot(**common, fill=False, width=0.55, linewidth=1.1, showfliers=False)
+    sns.stripplot(**common, size=3.4, jitter=0.12, alpha=0.85, zorder=3)
+
+    if highlight is not None:
+        ax.legend(handles=[Patch(facecolor="none", edgecolor=st.BLUE, label="maior média")], loc="best", handlelength=1.2)
+
+    ax.set_xticks(range(len(order)), [labels.get(g, g) for g in order], fontsize=7 if rotate else 7.5, rotation=90 if rotate else 0)
+    ax.set_xlabel("")
+    ax.set_ylabel(ylabel)
+    ax.yaxis.set_major_locator(MaxNLocator(6))
+    if title:
+        ax.set_title(title)
+    st.clean_axes(ax, grid="y")
+    fig.tight_layout()
+    return fig
+
+
+def confusion_matrices(matrices: dict[str, np.ndarray], class_labels: list[str], ncols: int = 4):
+    """Uma matriz de confusão por modelo, em % de cada classe real (linhas somam 100%).
+
+    `matrices`: rótulo do modelo -> matriz k×k de contagens (linhas = classe real, colunas = prevista).
+    """
+    n = len(matrices)
+    ncols = min(ncols, n)
+    nrows = math.ceil(n / ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(2.55 * ncols + 0.4, 2.55 * nrows + 0.3), squeeze=False)
+    k = len(class_labels)
+    for idx, (ax, (name, counts)) in enumerate(zip(axes.ravel(), matrices.items())):
+        pct = 100 * counts / counts.sum(axis=1, keepdims=True)
+        ax.imshow(pct, cmap=st.SEQ_CMAP, vmin=0, vmax=100)
+        for i in range(k):
+            for j in range(k):
+                color = st.CELL_TEXT_STRONG if pct[i, j] >= st.CELL_STRONG_FROM else st.CELL_TEXT_WEAK
+                ax.text(j, i, f"{pct[i, j]:.0f}%", ha="center", va="center", fontsize=8, color=color)
+        ax.set_title(name)
+        ax.grid(False)
+        ax.tick_params(length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        first_col, last_row = idx % ncols == 0, idx >= n - ncols
+        ax.set_yticks(range(k), class_labels if first_col else [""] * k, fontsize=7.5)
+        ax.set_xticks(range(k), class_labels if last_row else [""] * k, fontsize=7.5, rotation=30, ha="right")
+        if first_col:
+            ax.set_ylabel("real")
+        if last_row:
+            ax.set_xlabel("previsto")
+    _hide_unused(axes, n)
+    fig.tight_layout()
+    return fig
+
+
+def score_bars(table: pd.DataFrame, *, metric: str, label_col: str = "label", xlabel: str = ""):
+    """Barras horizontais com o valor de cada modelo, do melhor (em cima) para o pior; o melhor em azul."""
+    table = table.sort_values(metric, ascending=True, ignore_index=True)
+    fig, ax = plt.subplots(figsize=(5.2, 0.42 * len(table) + 0.9))
+    best = table[metric].idxmax()
+    colors = [st.BLUE if i == best else st.INK_2 for i in range(len(table))]
+    ax.barh(range(len(table)), table[metric], color=colors, height=0.6)
+    for i, value in enumerate(table[metric]):
+        ax.text(value + 0.005, i, f"{value:.3f}".replace(".", ","), va="center", fontsize=7.5, color=st.INK_2)
+    ax.set_yticks(range(len(table)), table[label_col])
+    ax.set_xlim(0, table[metric].max() * 1.12)
+    ax.set_xlabel(xlabel)
+    ax.xaxis.set_major_locator(MaxNLocator(6))
+    st.clean_axes(ax, grid="x")
+    fig.tight_layout()
+    return fig
+
+
+def shap_importance(table: pd.DataFrame, labels: dict[str, str], *, title: str = "", xlabel: str = "", top: int = 20):
+    """Importância SHAP de um modelo: média de |SHAP| por variável, empilhada pelas 3 classes (cores das classes).
+
+    `table`: colunas feature, class, mean_abs_shap, rank (saída de `evaluation.explain.importance`). Mostra as `top`
+    variáveis mais importantes, a maior em cima; `labels` dá o rótulo legível de cada variável.
+    """
+    table = table[table["rank"] <= top]
+    wide = table.pivot(index="feature", columns="class", values="mean_abs_shap")
+    wide = wide.loc[table.drop_duplicates("feature").sort_values("rank", ascending=False)["feature"]]
+    classes = [c for c in targets.LABELS_3 if c in wide.columns]
+    fig, ax = plt.subplots(figsize=(7.4, 0.3 * len(wide) + 1.5))
+    left = np.zeros(len(wide))
+    for c in classes:
+        ax.barh(range(len(wide)), wide[c], left=left, height=0.66, color=st.CLASS3_COLORS[c],
+                edgecolor=st.SURFACE, linewidth=0.8, label=st.CLASS3_PT[c])
+        left += wide[c].to_numpy()
+    ax.set_yticks(range(len(wide)), [f"{n}  ·  {st.shorten(labels.get(n, ''), 36)}" for n in wide.index], fontsize=7.6)
+    ax.set_xlabel(xlabel)
+    ax.xaxis.set_major_locator(MaxNLocator(6))
+    if title:
+        ax.set_title(title, loc="left")
+    ax.legend(loc="lower right", title="classe")
+    st.clean_axes(ax, grid="x")
+    fig.tight_layout()
+    return fig

@@ -12,9 +12,36 @@ IMC (índice de massa corporal) e treinar/comparar classificadores de nível de 
 77% sintéticos via SMOTE). Foi **trocado** pelo **NHANES (CDC/EUA)**, ciclos 2007–2018, ~32,6 mil adultos reais. O restante do plano
 do PDF continua valendo, com uma exceção: a etapa "separar dados sintéticos dos reais" deixa de existir (NHANES é pesquisa real).
 
-**Plano de modelagem (ainda NÃO implementado):** tratamento de dados; K-fold (estratificado); vários classificadores tradicionais;
-um MLP para comparação; boxplots dos resultados por fold e testes estatísticos entre modelos (ex.: Friedman/Wilcoxon);
-técnicas "modernas" fora do escopo da disciplina para comparar (ex.: gradient boosting, validação temporal por ciclo).
+**Metodologia de modelagem (decisão da equipe, implementada em `evaluation/`):**
+1. **Nenhuma seed em lugar nenhum** (divisão, modelos): `random_state` nunca é passado (fica `None`). Não reintroduza.
+2. **Divisão única** (`obesity split`): 30% de teste sorteados (aleatório, NÃO estratificado) e K-fold k=5 (aleatório, não estratificado)
+   nos 70% de treino. Sorteada UMA vez, salva em `data/splits/split.csv` (SEQN → partição/fold) e usada por TODOS os experimentos.
+   `save_split` se recusa a sobrescrever; cada resultado guarda o `split_hash` e a análise recusa misturar divisões.
+3. **Pré-processamento** (imputação, one-hot e **StandardScaler**) ajustado só no treino de cada fold, salvo e aplicado na validação.
+   No fim, a melhor configuração de cada modelo (maior F1 macro médio nos 5 folds) é retreinada nos 70% com novo pré-processamento
+   ajustado só neles, e avaliada uma única vez nos 30% de teste (valores fora da faixa do treino no teste são esperados).
+4. **Alvo: `Target_3`** (3 classes). Modelos: Dummy (chute uniforme), KNN, Random Forest, SVM, MLP (scikit-learn) e rede neural densa
+   em PyTorch (`neural_net`: batch norm, dropout, AdamW, parada antecipada restaurando os melhores pesos) e ResNet tabular em PyTorch
+   (`resnet`, Gorishniy et al. 2021: arquitetura fixa em `estimators.RESNET_FIXED`; a grade varia otimizador AdamW/RAdam/SGD-Nesterov,
+   inicialização padrão/Kaiming/Xavier, warmup e scheduler constante/cosseno/platô); grade em `models/grids.py`.
+   **Baterias por conjunto de variáveis** (`spec.FEATURE_SETS`, opção `--features` em `cv`/`test`/`analyze`): cada conjunto repete a
+   grade inteira, com a MESMA divisão, em pastas próprias (`data/experiments/<conjunto>/`, `reports/experiments/<conjunto>/`).
+   `full` = todas as 55 variáveis (bateria original); `controllable` = 39 variáveis que a pessoa controla (alimentação, atividade física,
+   sono, tabaco/álcool; fora demografia, histórico familiar, condições médicas, saúde mental, plano de saúde e `DR1DRSTZ`).
+   Novo conjunto = entrada em `spec.FEATURE_SETS` (nunca lista de colunas fora da spec).
+5. **Análise:** validação cruzada (5 folds) → boxplots seaborn (intra-modelo: configs de um modelo; inter-modelo: melhor config de cada
+   modelo), Friedman e Wilcoxon pareado com Holm (com 5 folds o Wilcoxon bilateral nunca fica abaixo de p = 0,0625).
+   Teste (UM resultado por modelo, sem folds: nada de boxplot nem intervalo) → F1 macro direto de cada modelo, matrizes de confusão
+   (% da classe real) e McNemar exato par a par com Holm (`test_f1.png`, `test_confusion.png`, `tables/test_*.csv`).
+6. **Acordo: o teste (30%) é usado UMA única vez, no fim do pipeline inteiro.** Usá-lo para comparar, ajustar ou escolher qualquer coisa
+   é overfitting indireto. Toda decisão (configurações, modelos, grade) sai só da validação cruzada. `obesity test` recusa rodar enquanto
+   faltar alguma configuração da grade e, depois de concluído, grava `data/experiments/<conjunto>/test/test_done.json` e passa a recusar sempre (uma trava por bateria).
+   Nunca contorne essa trava, nem leia/inspecione as linhas de teste em análises exploratórias, sem pedido explícito da equipe.
+7. **SHAP** (`obesity shap`, pedido da equipe; `evaluation/explain.py`): explica os modelos FINAIS já avaliados (exige `test_done.json`),
+   em 1.000 pessoas do teste com fundo de 100 do treino, sem treinar nem escolher nada. `PermutationExplainer` sobre o pipeline inteiro,
+   então a importância sai nas variáveis da spec (não nas colunas de one-hot). Saída: probabilidade; no SVM (treinado sem
+   probabilidades), a classe prevista em one-hot. Dummy fica de fora. Custo ~2 s/pessoa somando os 6 modelos (o KNN é metade).
+Ideias para depois: técnicas fora do escopo da disciplina (gradient boosting), validação temporal por ciclo, ablação por grupo.
 
 **Regra central anti-vazamento:** o rótulo é calculado do IMC = peso/altura². Portanto **`BMXBMI`, `BMXWT` e `BMXHT` nunca entram
 em X**. Peso+altura servem só como modelo "teto" de referência (`Dataset.X_ceiling`) — o piso é um `DummyClassifier`.
@@ -27,7 +54,8 @@ em X**. Peso+altura servem só como modelo "teto" de referência (`Dataset.X_cei
    (recebem DataFrame, devolvem DataFrame); sem estado global; sem caminhos escritos "na mão" (use `obesity.paths`).
 3. **Spec declarativa como fonte única de verdade:** quais ciclos/módulos/variáveis usamos, tipo, grupo temático, papel e códigos
    especiais vivem em `src/obesity/data/spec.py`. Não replique listas de colunas em outros arquivos.
-4. **Etapas idempotentes e reproduzíveis:** rodar de novo não deve quebrar nem duplicar nada; aleatoriedade sempre com `random_state`.
+4. **Etapas idempotentes:** rodar de novo não deve quebrar nem duplicar nada. **Sem seed** (decisão da equipe): a aleatoriedade não é fixada;
+   a reprodutibilidade vem de salvar o que foi sorteado (a divisão) e o que foi treinado (modelos, predições, configs), não de refazer.
 5. **Dados nunca vão para o git:** `data/` e `reports/` são gerados (veja `.gitignore`). Quem clona roda `obesity all`.
 6. **Testes** em `tests/` (pytest). Lógica nova de dados/features/modelagem vem com teste. Os unitários são offline; os que precisam de
    `data/` são pulados se ele não existir.
@@ -62,13 +90,23 @@ IDS-T2/
 │   │   ├── build.py             orquestra tudo e grava data/processed/*
 │   │   └── dataset.py           `load_dataset()` -> X, y6, y3, X_ceiling, meta (barreira anti-vazamento)
 │   ├── viz/                     style.py (temas claro/escuro) · plots.py (gráficos) · report.py (HTML autocontido)
-│   ├── models/                  preprocessing.py (ColumnTransformer por `spec.kind`) · random_forest.py (RF GPU/CPU + Dummy)
-│   └── evaluation/              cv.py (K-fold estratificado + métricas) · experiments.py (RF vs baselines; grava reports/cv/)
+│   │                            experiment_figures.py (boxplots dos experimentos nos dois temas)
+│   ├── models/                  preprocessing.py (imputação/one-hot por `spec.kind` + StandardScaler) · device.py (GPU?)
+│   │                            estimators.py (Dummy, KNN, RF, SVM, MLP, rede neural; sem seed) · grids.py (configurações testadas)
+│   │                            neural_net.py (MLP e ResNet tabular em PyTorch, interface sklearn; warmup/scheduler à mão)
+│   └── evaluation/              split.py (divisão única) · metrics.py · experiments.py (CV nos folds salvos, treino final)
+│                                stats.py (Friedman, Wilcoxon+Holm, McNemar) · analysis.py (tabelas) · explain.py (SHAP)
 ├── tests/                       pytest
 ├── data/                        (gerado, fora do git)
 │   ├── raw/nhanes/<ciclo>/      <MODULO>_<sufixo>.xpt e .htm — cópia fiel do CDC (~250 MB)
-│   └── processed/               nhanes_adults.parquet, codebook.json, coverage.csv, build_log.json
-└── reports/                     (gerado) data_overview.html + figures/{light,dark}/*.png + cv/*.csv (métricas por fold)
+│   ├── processed/               nhanes_adults.parquet, codebook.json, coverage.csv, build_log.json
+│   ├── splits/                  split.csv (SEQN -> train/test e fold) + split_info.json   ← sorteado UMA vez, não apagar
+│   └── experiments/<conjunto>/  (full | controllable)
+│                                cv/<modelo>/<config>/{config.json, fold_<k>/{preprocessor,model}.joblib, predictions.parquet, metrics.json}
+│                                test/<modelo>/<config>/ (o mesmo, treino 70% → teste 30%)
+│                                shap/<modelo>.{parquet,json} (valores de SHAP no teste, formato longo + amostras usadas)
+└── reports/                     (gerado) data_overview.html + figures/{light,dark}/*.png
+                                 experiments/<conjunto>/{tables/*.csv, figures/{light,dark}/{cv_<modelo>,models,shap_<modelo>}.png}
 ```
 
 **Onde colocar código novo:** modelos/pipelines em `src/obesity/models/`; CV, métricas e testes estatísticos em
@@ -84,12 +122,20 @@ uv venv .venv && uv pip install -e ".[dev]"      # ou: python -m venv .venv && p
 .venv/bin/obesity build           # raw -> data/processed/ (--keep-pregnant, --no-download, --force)
 .venv/bin/obesity report          # gera reports/data_overview.html
 .venv/bin/obesity explain DBQ700  # rótulo, pergunta e códigos oficiais de uma variável
-.venv/bin/obesity rf              # random forest vs Dummy, 3 classes, 5 folds (--target 6, --device gpu|cpu, --trees, --folds, --repeats)
+.venv/bin/obesity split           # UMA vez: sorteia teste 30% + 5 folds (sem seed); recusa se já existir
+.venv/bin/obesity cv              # todas as configs de models/grids.py nos 5 folds (--models svm mlp, --device, --force); pula as feitas
+.venv/bin/obesity test            # UMA vez, no fim: melhor config de cada modelo, treino 70% -> teste 30% (trava: grade completa; não repete)
+.venv/bin/obesity analyze         # boxplots + Friedman/Wilcoxon; teste: F1, confusão, McNemar -> reports/experiments/<conjunto>/
+.venv/bin/obesity shap            # SHAP dos modelos finais no teste -> figures/shap_<modelo>.png, tables/shap_importance.csv (--rows, --background)
+                                  # cv/test/shap/analyze: --features full|controllable (padrão full)
 .venv/bin/python -m pytest -q
 ```
 
-Modelagem: `pip install -e ".[modeling]"`. Random forest em GPU NVIDIA: `pip install -e ".[modeling,gpu]"` (cuML/RAPIDS, `cuml-cu12`).
-`--device auto` (padrão) usa a GPU se o cuML estiver instalado; `--device gpu` sem GPU dá erro (não cai em silêncio para a CPU).
+Modelagem: `pip install -e ".[modeling]"` (scikit-learn, seaborn). GPU NVIDIA: `pip install -e ".[modeling,gpu]"` (cuML/RAPIDS, `cuml-cu12`).
+`--device auto` (padrão) põe o SVM na GPU se o cuML estiver instalado (KNN, floresta e MLP ficam na CPU, mais rápidos aqui);
+SHAP: `pip install -e ".[explain]"`. `--device gpu` sem GPU dá erro (não cai em silêncio para a CPU).
+Rede neural: PyTorch (extra `nn`). **Instale a versão cu129** (`uv pip install torch --index-url https://download.pytorch.org/whl/cu129`):
+o `pip install torch` padrão traz CUDA 13 e troca `cuda-bindings`/`cuda-toolkit` 12.9 do cuML. A rede usa a GPU se o torch enxergar CUDA.
 
 Em código de modelagem, **sempre** obtenha os dados por `obesity.data.dataset.load_dataset()`.
 
@@ -123,18 +169,24 @@ Em código de modelagem, **sempre** obtenha os dados por `obesity.data.dataset.l
 - **Colinearidade:** os nutrientes `DR1T*` são fortemente correlacionados entre si; atenção em modelos lineares/importância de variáveis.
 - **Deriva temporal:** a obesidade tende a subir entre os ciclos (36,5% → 41,8%); relevante para validação por tempo.
 - O `pandas.corr(method="spearman")` exige `scipy` (já é dependência).
+- **SVM: GPU sim, e em float32.** O `SVC` do scikit-learn leva 35–90 s por fold; o cuML, 0,4–7 s (mesma estratégia um-contra-um,
+  acurácia igual a ±0,002). A RTX 5090 é muito lenta em float64: `make_estimator` converte para float32 na GPU (SVM linear: 48,6 s → 6,7 s por fold).
 - **GPU não acelera o treino da floresta aqui:** a matriz de treino tem ~13 MB (26 mil × 125), então a VRAM (32 GB na RTX 5090 da equipe) fica quase toda ociosa e
   a cuML perde para o `RandomForestClassifier` em CPU de 16 núcleos (~5,0 s vs ~2,4 s por fold, 500 árvores; mesmas métricas). A GPU só ganha na inferência (~2 ms vs ~130 ms).
   Quando a GPU compensar: florestas/boosting bem maiores, busca de hiperparâmetros, ou dados maiores. Meça antes de assumir.
 - **cuML:** exige matriz densa (`build_preprocessor` já usa `sparse_threshold=0`); `output_type="numpy"` é necessário para os scorers do sklearn; `n_streams=1` treina ~2,4x
-  mais devagar e, com `random_state` fixo, os resultados com `n_streams` 1..32 foram idênticos nos testes. O aviso do Treelite (4.7 vs 4.8) é inofensivo e é silenciado.
+  mais devagar e, com `random_state` fixo (medido antes da regra "sem seed"), os resultados com `n_streams` 1..32 foram idênticos nos testes. O aviso do Treelite (4.7 vs 4.8) é inofensivo e é silenciado.
 
 ## 8. Estado atual e próximos passos
 
-**Feito:** pipeline de dados completo e testado (download → base processada → codebook), relatório HTML de exploração, CLI, testes.
-Modelagem iniciada: pré-processamento por `spec.kind` em `Pipeline`, baselines Dummy, random forest (GPU/CPU), K-fold estratificado (repetível) e métricas
-(acurácia, acurácia balanceada, F1 macro, MCC, QWK) por fold em `reports/cv/`. **Primeiro resultado (RF, 3 classes, 5 folds):** acurácia 0,518 ± 0,007, acurácia balanceada
-0,504, MCC 0,268, QWK 0,376, contra 0,384 / 0,333 / 0 / 0 do Dummy majoritário. Sem ajuste de hiperparâmetros (`min_samples_leaf=5`, 500 árvores).
-**Próximo (nesta ordem sugerida):** (1) modelo-teto (peso+altura, `Dataset.X_ceiling`) e mais modelos tradicionais (regressão logística, kNN, árvore, SVM...);
-(2) boxplots por fold e testes estatísticos (Friedman + pós-teste) sobre `reports/cv/`; (3) MLP; (4) ablação por grupo temático e validação temporal por ciclo;
-(5) técnicas extras (gradient boosting etc.); (6) importância de variáveis (preferir permutação a impureza: os nutrientes são colineares).
+**Feito:** pipeline de dados completo e testado, relatório HTML de exploração, CLI, testes. Infraestrutura de experimentos (metodologia da seção 1):
+divisão única sorteada em 2026-12-04 (`split_hash` 58cee92ca1c3: 22.798 treino em 5 folds, 9.771 teste), executor da CV, treino final, Friedman/Wilcoxon,
+análise do teste (McNemar, confusão) e boxplots. `reports/cv/random_forest_y3.csv` é obsoleto (K-fold estratificado na base inteira, com seed): não usar.
+Grade fechada (108 configs, 7 modelos) e **teste usado em 2026-12-04 19:22** (`test_done.json`). F1 macro no teste: rede neural 0,507,
+SVM 0,502, ResNet 0,501, RF 0,489, MLP 0,488, KNN 0,465, Dummy 0,336 (validação: 0,505 / 0,502 / 0,507 / 0,492 / 0,495 / 0,472 / 0,332).
+Rede neural, SVM e ResNet empatam no teste (McNemar com Holm); as técnicas de treino da ResNet mudaram ≤ 0,002 o F1 médio.
+Essa é a bateria `full` (artefatos movidos para `data/experiments/full/` e `reports/experiments/full/` em 2026-12-04).
+**Bateria `controllable`** (39 variáveis de hábitos): CV completa em 2026-12-04 (108 configs); F1 macro na validação: ResNet 0,434, rede neural 0,431,
+MLP 0,426, SVM 0,422, RF 0,420, KNN 0,396, Dummy 0,333 (cerca de 0,07 abaixo de `full`). Teste dela **ainda não usado** (aguarda decisão da equipe).
+**Próximo:** modelo-teto (peso+altura,
+`Dataset.X_ceiling`), importância de variáveis (preferir permutação: nutrientes são colineares), gradient boosting, validação temporal por ciclo.

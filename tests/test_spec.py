@@ -30,3 +30,21 @@ def test_ceiling_and_target_source_roles():
 def test_final_columns_are_unique():
     cols = final_columns()
     assert len(cols) == len(set(cols))
+
+
+def test_feature_sets_are_subsets_and_declared_groups_exist():
+    assert spec.feature_set_names("full") == spec.feature_names()
+    for fs in spec.FEATURE_SETS.values():
+        assert set(spec.feature_set_names(fs.name)) <= set(spec.feature_names())
+        assert all(g in spec.GROUP_LABELS for g in fs.groups or ())
+        assert all(spec.get_variable(n) is not None for n in fs.exclude)
+
+
+def test_controllable_set_keeps_only_habits():
+    cols = spec.feature_set_names("controllable")
+    groups = {spec.get_variable(n).group for n in cols}
+    assert groups == {"habitos_alimentares", "nutrientes_dia1", "atividade_fisica", "sono", "substancias"}
+    # nada que a pessoa não escolhe: sexo, idade, raça, renda, histórico familiar, diagnósticos, depressão
+    for name in ("RIAGENDR", "RIDAGEYR", "RIDRETH1", "INDFMPIR", "MCQ300C", "DIQ010", "PHQ9_SCORE", "DR1DRSTZ", "HIQ011"):
+        assert name not in cols
+    assert {"DR1TKCAL", "MIN_LEISURE_WK", "SLEEP_HRS", "SMQ040", "DBD900"} <= set(cols)

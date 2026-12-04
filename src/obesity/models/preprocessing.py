@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from obesity.data import spec
 
@@ -65,3 +65,13 @@ def build_preprocessor(columns: Iterable[str]) -> ColumnTransformer:
 
     # sparse_threshold=0: saída sempre densa (o one-hot sairia esparso e a floresta em GPU exige matriz densa).
     return ColumnTransformer(transformers, remainder="drop", sparse_threshold=0, verbose_feature_names_out=False)
+
+
+def build_normalized_preprocessor(columns: Iterable[str]) -> Pipeline:
+    """Imputação/codificação (`build_preprocessor`) seguida do StandardScaler (média 0, desvio 1).
+
+    É o pré-processamento de TODOS os experimentos. Média e desvio vêm só do conjunto em que ele é ajustado
+    (treino do fold, ou os 70% no treino final) e são aplicados, sem reajuste, na validação/teste. Por isso
+    valores da validação/teste podem cair fora da faixa vista no treino, e isso é esperado.
+    """
+    return Pipeline([("encode", build_preprocessor(columns)), ("scale", StandardScaler())])
