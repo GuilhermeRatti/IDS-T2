@@ -188,5 +188,8 @@ Rede neural, SVM e ResNet empatam no teste (McNemar com Holm); as técnicas de t
 Essa é a bateria `full` (artefatos movidos para `data/experiments/full/` e `reports/experiments/full/` em 2026-12-04).
 **Bateria `controllable`** (39 variáveis de hábitos): CV completa em 2026-12-04 (108 configs); F1 macro na validação: ResNet 0,434, rede neural 0,431,
 MLP 0,426, SVM 0,422, RF 0,420, KNN 0,396, Dummy 0,333 (cerca de 0,07 abaixo de `full`). Teste dela **ainda não usado** (aguarda decisão da equipe).
+**SHAP da bateria `full`** (2026-12-04, 1.000 pessoas do teste, ~25 min, o KNN leva metade): nos 6 modelos o topo é BPQ020 (hipertensão), RIDRETH1 (raça),
+DBQ700 (autoavaliação da dieta), sexo, idade, SMQ040 e DIQ010. O SVM explica a classe prevista (0/1), então a escala dele é ~2,5× maior: compare a ORDEM
+entre os modelos, não o valor. No SVM, 1 das 1.000 pessoas não fecha a aditividade (fronteira de decisão em float32 na GPU, a classe muda com o lote).
 **Próximo:** modelo-teto (peso+altura,
 `Dataset.X_ceiling`), importância de variáveis (preferir permutação: nutrientes são colineares), gradient boosting, validação temporal por ciclo.

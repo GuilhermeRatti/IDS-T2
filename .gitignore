@@ -1,6 +1,6 @@
 # Dados e relatórios são gerados (`obesity all`)
-data/
-reports/
+/data/
+/reports/
 
 # Python
 .venv/
