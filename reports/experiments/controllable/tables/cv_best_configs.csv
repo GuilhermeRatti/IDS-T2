@@ -1,0 +1,19 @@
+model,config_id,label,params,f1_macro_mean,accuracy_mean,balanced_accuracy_mean,mcc_mean,qwk_mean,f1_macro_std,accuracy_std,balanced_accuracy_std,mcc_std,qwk_std,n_folds,fit_seconds_mean
+resnet,optimizer=adamw__init=default__warmup_epochs=0__scheduler=plateau,"adamw
+default
+warmup=0
+plateau","{""optimizer"": ""adamw"", ""init"": ""default"", ""warmup_epochs"": 0, ""scheduler"": ""plateau""}",0.433579,0.45561,0.441492,0.17076,0.252222,0.00896054,0.00778562,0.00892051,0.0134374,0.0203675,5,2.6546
+neural_net,hidden_layer_sizes=512-256-128__dropout=0.3__weight_decay=0.0001,"512-256-128
+drop=0.3
+wd=0.0001","{""hidden_layer_sizes"": [512, 256, 128], ""dropout"": 0.3, ""weight_decay"": 0.0001}",0.431499,0.452978,0.438767,0.166161,0.250223,0.00932869,0.00991959,0.0100823,0.0163317,0.0129905,5,2.4692
+mlp,hidden_layer_sizes=128__alpha=0.0001,"128
+α=0.0001","{""hidden_layer_sizes"": [128], ""alpha"": 0.0001}",0.42581,0.447539,0.433395,0.158058,0.24463,0.0106876,0.00733469,0.00844961,0.01173,0.0183316,5,1.4106
+svm,kernel=rbf__C=10__gamma=0.001,"rbf
+C=10
+γ=0.001","{""kernel"": ""rbf"", ""C"": 10, ""gamma"": 0.001}",0.421703,0.455786,0.436027,0.168422,0.241708,0.00584607,0.00658273,0.00632119,0.0114062,0.0128012,5,0.2194
+random_forest,n_estimators=500__min_samples_leaf=1__max_features=0.3,"árvores=500
+folha=1
+mf=0.3","{""n_estimators"": 500, ""min_samples_leaf"": 1, ""max_features"": 0.3}",0.419616,0.44482,0.427547,0.151077,0.229555,0.007858,0.00758658,0.00774045,0.0128167,0.0177923,5,3.8356
+knn,n_neighbors=51__weights=uniform,"k=51
+uniform","{""n_neighbors"": 51, ""weights"": ""uniform""}",0.396098,0.420081,0.403398,0.111829,0.184721,0.00564227,0.00502794,0.00552031,0.00903094,0.0119715,5,0.0526
+dummy,strategy=uniform,uniform,"{""strategy"": ""uniform""}",0.333406,0.334722,0.33451,0.00175199,0.00376084,0.00598648,0.00582842,0.00600276,0.00874205,0.00572763,5,0.0558

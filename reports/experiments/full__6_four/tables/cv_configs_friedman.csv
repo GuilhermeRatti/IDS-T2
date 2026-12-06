@@ -1,0 +1,7 @@
+model,groups,folds,statistic,p_value
+knn,10,5,43.08,2.08393e-06
+mlp,8,5,6.4,0.493895
+neural_net,12,5,21.2462,0.0309087
+random_forest,12,5,51.2462,3.73217e-07
+resnet,54,5,69.084,0.0680236
+svm,11,5,47.2968,8.33838e-07

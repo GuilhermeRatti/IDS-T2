@@ -1,0 +1,991 @@
+feature,class,mean_abs_shap,model,output,rank,total
+RIDRETH1,Normal_or_Under,0.0346881,knn,probabilidade,1,0.081006
+DIQ010,Normal_or_Under,0.018495,knn,probabilidade,2,0.0588644
+BPQ020,Normal_or_Under,0.0186049,knn,probabilidade,3,0.0382968
+DMDMARTL,Normal_or_Under,0.0132993,knn,probabilidade,4,0.0352886
+SMQ040,Normal_or_Under,0.0141545,knn,probabilidade,5,0.0322735
+DBQ700,Normal_or_Under,0.0113523,knn,probabilidade,6,0.0311431
+BPQ080,Normal_or_Under,0.013828,knn,probabilidade,7,0.0307133
+RIAGENDR,Normal_or_Under,0.0093188,knn,probabilidade,8,0.0295912
+MCQ300C,Normal_or_Under,0.0108527,knn,probabilidade,9,0.0271995
+DBQ197,Normal_or_Under,0.00818003,knn,probabilidade,10,0.0256457
+PAQ650,Normal_or_Under,0.0112677,knn,probabilidade,11,0.0246432
+RIDAGEYR,Normal_or_Under,0.00961929,knn,probabilidade,12,0.023079
+DPQ050,Normal_or_Under,0.00538248,knn,probabilidade,13,0.0190674
+PAQ665,Normal_or_Under,0.00769084,knn,probabilidade,14,0.0176266
+DMDEDUC2,Normal_or_Under,0.00773672,knn,probabilidade,15,0.0166108
+DR1TNUMF,Normal_or_Under,0.00598901,knn,probabilidade,16,0.0156164
+INDFMPIR,Normal_or_Under,0.0055593,knn,probabilidade,17,0.0152039
+PAD680,Normal_or_Under,0.00471727,knn,probabilidade,18,0.0148387
+PHQ9_SCORE,Normal_or_Under,0.00424765,knn,probabilidade,19,0.0146349
+DR1_320Z,Normal_or_Under,0.00440301,knn,probabilidade,20,0.0136158
+ALQ130,Normal_or_Under,0.00543771,knn,probabilidade,21,0.0135553
+DBD900,Normal_or_Under,0.00457457,knn,probabilidade,22,0.0130958
+PCT_FAT,Normal_or_Under,0.00499635,knn,probabilidade,23,0.0127633
+FIBER_DENSITY,Normal_or_Under,0.00467498,knn,probabilidade,24,0.011509
+SLEEP_HRS,Normal_or_Under,0.00487203,knn,probabilidade,25,0.0114445
+MIN_LEISURE_WK,Normal_or_Under,0.00464639,knn,probabilidade,26,0.0114219
+MCQ300A,Normal_or_Under,0.00449448,knn,probabilidade,27,0.0113464
+PAQ635,Normal_or_Under,0.00466505,knn,probabilidade,28,0.0113173
+DR1TFIBE,Normal_or_Under,0.00422711,knn,probabilidade,29,0.0108025
+PAQ605,Normal_or_Under,0.00447777,knn,probabilidade,30,0.0102228
+PAQ620,Normal_or_Under,0.00399316,knn,probabilidade,31,0.0101412
+SMQ020,Normal_or_Under,0.00341797,knn,probabilidade,32,0.00971706
+PCT_CARB,Normal_or_Under,0.00389055,knn,probabilidade,33,0.00967717
+DR1TCAFF,Normal_or_Under,0.00394839,knn,probabilidade,34,0.00956725
+DR1TCHOL,Normal_or_Under,0.00400524,knn,probabilidade,35,0.00955465
+MCQ010,Normal_or_Under,0.00231816,knn,probabilidade,36,0.0093742
+DR1TMFAT,Normal_or_Under,0.00372227,knn,probabilidade,37,0.00877266
+PCT_SUGR,Normal_or_Under,0.00329631,knn,probabilidade,38,0.00872019
+DR1TSODI,Normal_or_Under,0.00325058,knn,probabilidade,39,0.0085172
+PCT_PROT,Normal_or_Under,0.00326173,knn,probabilidade,40,0.00847185
+DR1TSFAT,Normal_or_Under,0.0033882,knn,probabilidade,41,0.00846771
+HIQ011,Normal_or_Under,0.00316333,knn,probabilidade,42,0.00837547
+DBD895,Normal_or_Under,0.00293995,knn,probabilidade,43,0.00820591
+DR1TTFAT,Normal_or_Under,0.00322863,knn,probabilidade,44,0.00814922
+DR1TPFAT,Normal_or_Under,0.00284692,knn,probabilidade,45,0.00806795
+DR1TSUGR,Normal_or_Under,0.00317858,knn,probabilidade,46,0.00798629
+DR1TCARB,Normal_or_Under,0.00301017,knn,probabilidade,47,0.00776804
+DR1TPROT,Normal_or_Under,0.0031544,knn,probabilidade,48,0.00774772
+MIN_WORK_WK,Normal_or_Under,0.00318053,knn,probabilidade,49,0.00753645
+DR1TKCAL,Normal_or_Under,0.0029128,knn,probabilidade,50,0.00724897
+DR1TALCO,Normal_or_Under,0.00250517,knn,probabilidade,51,0.00644497
+MIN_TRANS_WK,Normal_or_Under,0.00182587,knn,probabilidade,52,0.00603508
+DBD905,Normal_or_Under,0.00230773,knn,probabilidade,53,0.00584819
+DR1DRSTZ,Normal_or_Under,0.00154299,knn,probabilidade,54,0.00480885
+DBD910,Normal_or_Under,0.001656,knn,probabilidade,55,0.00462968
+RIDRETH1,Overweight,0.0138158,knn,probabilidade,1,0.081006
+DIQ010,Overweight,0.0110072,knn,probabilidade,2,0.0588644
+BPQ020,Overweight,0.00477781,knn,probabilidade,3,0.0382968
+DMDMARTL,Overweight,0.0132132,knn,probabilidade,4,0.0352886
+SMQ040,Overweight,0.00758582,knn,probabilidade,5,0.0322735
+DBQ700,Overweight,0.00487899,knn,probabilidade,6,0.0311431
+BPQ080,Overweight,0.0098585,knn,probabilidade,7,0.0307133
+RIAGENDR,Overweight,0.0145263,knn,probabilidade,8,0.0295912
+MCQ300C,Overweight,0.00405838,knn,probabilidade,9,0.0271995
+DBQ197,Overweight,0.00771316,knn,probabilidade,10,0.0256457
+PAQ650,Overweight,0.00378521,knn,probabilidade,11,0.0246432
+RIDAGEYR,Overweight,0.00962481,knn,probabilidade,12,0.023079
+DPQ050,Overweight,0.00532378,knn,probabilidade,13,0.0190674
+PAQ665,Overweight,0.00318995,knn,probabilidade,14,0.0176266
+DMDEDUC2,Overweight,0.00413412,knn,probabilidade,15,0.0166108
+DR1TNUMF,Overweight,0.00339173,knn,probabilidade,16,0.0156164
+INDFMPIR,Overweight,0.00436941,knn,probabilidade,17,0.0152039
+PAD680,Overweight,0.00403803,knn,probabilidade,18,0.0148387
+PHQ9_SCORE,Overweight,0.00512315,knn,probabilidade,19,0.0146349
+DR1_320Z,Overweight,0.00369348,knn,probabilidade,20,0.0136158
+ALQ130,Overweight,0.0036706,knn,probabilidade,21,0.0135553
+DBD900,Overweight,0.00368197,knn,probabilidade,22,0.0130958
+PCT_FAT,Overweight,0.002944,knn,probabilidade,23,0.0127633
+FIBER_DENSITY,Overweight,0.00305853,knn,probabilidade,24,0.011509
+SLEEP_HRS,Overweight,0.0026523,knn,probabilidade,25,0.0114445
+MIN_LEISURE_WK,Overweight,0.00255325,knn,probabilidade,26,0.0114219
+MCQ300A,Overweight,0.00297944,knn,probabilidade,27,0.0113464
+PAQ635,Overweight,0.00234104,knn,probabilidade,28,0.0113173
+DR1TFIBE,Overweight,0.00315714,knn,probabilidade,29,0.0108025
+PAQ605,Overweight,0.00275718,knn,probabilidade,30,0.0102228
+PAQ620,Overweight,0.00290373,knn,probabilidade,31,0.0101412
+SMQ020,Overweight,0.00296341,knn,probabilidade,32,0.00971706
+PCT_CARB,Overweight,0.00267001,knn,probabilidade,33,0.00967717
+DR1TCAFF,Overweight,0.00338757,knn,probabilidade,34,0.00956725
+DR1TCHOL,Overweight,0.00283332,knn,probabilidade,35,0.00955465
+MCQ010,Overweight,0.00252251,knn,probabilidade,36,0.0093742
+DR1TMFAT,Overweight,0.00260935,knn,probabilidade,37,0.00877266
+PCT_SUGR,Overweight,0.0028445,knn,probabilidade,38,0.00872019
+DR1TSODI,Overweight,0.00284221,knn,probabilidade,39,0.0085172
+PCT_PROT,Overweight,0.00262854,knn,probabilidade,40,0.00847185
+DR1TSFAT,Overweight,0.00256212,knn,probabilidade,41,0.00846771
+HIQ011,Overweight,0.00240656,knn,probabilidade,42,0.00837547
+DBD895,Overweight,0.00259295,knn,probabilidade,43,0.00820591
+DR1TTFAT,Overweight,0.00232261,knn,probabilidade,44,0.00814922
+DR1TPFAT,Overweight,0.00260424,knn,probabilidade,45,0.00806795
+DR1TSUGR,Overweight,0.00283269,knn,probabilidade,46,0.00798629
+DR1TCARB,Overweight,0.00270562,knn,probabilidade,47,0.00776804
+DR1TPROT,Overweight,0.00248407,knn,probabilidade,48,0.00774772
+MIN_WORK_WK,Overweight,0.00213252,knn,probabilidade,49,0.00753645
+DR1TKCAL,Overweight,0.00251931,knn,probabilidade,50,0.00724897
+DR1TALCO,Overweight,0.0018611,knn,probabilidade,51,0.00644497
+MIN_TRANS_WK,Overweight,0.00175865,knn,probabilidade,52,0.00603508
+DBD905,Overweight,0.001847,knn,probabilidade,53,0.00584819
+DR1DRSTZ,Overweight,0.00113399,knn,probabilidade,54,0.00480885
+DBD910,Overweight,0.00159585,knn,probabilidade,55,0.00462968
+RIDRETH1,Obesity,0.032502,knn,probabilidade,1,0.081006
+DIQ010,Obesity,0.0293622,knn,probabilidade,2,0.0588644
+BPQ020,Obesity,0.0149141,knn,probabilidade,3,0.0382968
+DMDMARTL,Obesity,0.00877613,knn,probabilidade,4,0.0352886
+SMQ040,Obesity,0.0105332,knn,probabilidade,5,0.0322735
+DBQ700,Obesity,0.0149118,knn,probabilidade,6,0.0311431
+BPQ080,Obesity,0.00702677,knn,probabilidade,7,0.0307133
+RIAGENDR,Obesity,0.00574612,knn,probabilidade,8,0.0295912
+MCQ300C,Obesity,0.0122884,knn,probabilidade,9,0.0271995
+DBQ197,Obesity,0.0097525,knn,probabilidade,10,0.0256457
+PAQ650,Obesity,0.00959028,knn,probabilidade,11,0.0246432
+RIDAGEYR,Obesity,0.00383488,knn,probabilidade,12,0.023079
+DPQ050,Obesity,0.00836117,knn,probabilidade,13,0.0190674
+PAQ665,Obesity,0.00674585,knn,probabilidade,14,0.0176266
+DMDEDUC2,Obesity,0.00473995,knn,probabilidade,15,0.0166108
+DR1TNUMF,Obesity,0.0062357,knn,probabilidade,16,0.0156164
+INDFMPIR,Obesity,0.00527518,knn,probabilidade,17,0.0152039
+PAD680,Obesity,0.00608334,knn,probabilidade,18,0.0148387
+PHQ9_SCORE,Obesity,0.0052641,knn,probabilidade,19,0.0146349
+DR1_320Z,Obesity,0.00551936,knn,probabilidade,20,0.0136158
+ALQ130,Obesity,0.00444704,knn,probabilidade,21,0.0135553
+DBD900,Obesity,0.00483927,knn,probabilidade,22,0.0130958
+PCT_FAT,Obesity,0.00482294,knn,probabilidade,23,0.0127633
+FIBER_DENSITY,Obesity,0.00377545,knn,probabilidade,24,0.011509
+SLEEP_HRS,Obesity,0.00392019,knn,probabilidade,25,0.0114445
+MIN_LEISURE_WK,Obesity,0.00422224,knn,probabilidade,26,0.0114219
+MCQ300A,Obesity,0.00387244,knn,probabilidade,27,0.0113464
+PAQ635,Obesity,0.00431122,knn,probabilidade,28,0.0113173
+DR1TFIBE,Obesity,0.00341827,knn,probabilidade,29,0.0108025
+PAQ605,Obesity,0.00298783,knn,probabilidade,30,0.0102228
+PAQ620,Obesity,0.00324431,knn,probabilidade,31,0.0101412
+SMQ020,Obesity,0.00333568,knn,probabilidade,32,0.00971706
+PCT_CARB,Obesity,0.00311661,knn,probabilidade,33,0.00967717
+DR1TCAFF,Obesity,0.00223129,knn,probabilidade,34,0.00956725
+DR1TCHOL,Obesity,0.00271609,knn,probabilidade,35,0.00955465
+MCQ010,Obesity,0.00453354,knn,probabilidade,36,0.0093742
+DR1TMFAT,Obesity,0.00244104,knn,probabilidade,37,0.00877266
+PCT_SUGR,Obesity,0.00257937,knn,probabilidade,38,0.00872019
+DR1TSODI,Obesity,0.00242441,knn,probabilidade,39,0.0085172
+PCT_PROT,Obesity,0.00258158,knn,probabilidade,40,0.00847185
+DR1TSFAT,Obesity,0.00251739,knn,probabilidade,41,0.00846771
+HIQ011,Obesity,0.00280558,knn,probabilidade,42,0.00837547
+DBD895,Obesity,0.00267302,knn,probabilidade,43,0.00820591
+DR1TTFAT,Obesity,0.00259798,knn,probabilidade,44,0.00814922
+DR1TPFAT,Obesity,0.00261679,knn,probabilidade,45,0.00806795
+DR1TSUGR,Obesity,0.00197502,knn,probabilidade,46,0.00798629
+DR1TCARB,Obesity,0.00205224,knn,probabilidade,47,0.00776804
+DR1TPROT,Obesity,0.00210924,knn,probabilidade,48,0.00774772
+MIN_WORK_WK,Obesity,0.0022234,knn,probabilidade,49,0.00753645
+DR1TKCAL,Obesity,0.00181685,knn,probabilidade,50,0.00724897
+DR1TALCO,Obesity,0.00207869,knn,probabilidade,51,0.00644497
+MIN_TRANS_WK,Obesity,0.00245056,knn,probabilidade,52,0.00603508
+DBD905,Obesity,0.00169347,knn,probabilidade,53,0.00584819
+DR1DRSTZ,Obesity,0.00213186,knn,probabilidade,54,0.00480885
+DBD910,Obesity,0.00137782,knn,probabilidade,55,0.00462968
+BPQ020,Normal_or_Under,0.0496893,mlp,probabilidade,1,0.119608
+RIDRETH1,Normal_or_Under,0.0476007,mlp,probabilidade,2,0.109835
+DBQ700,Normal_or_Under,0.0294513,mlp,probabilidade,3,0.0863717
+RIAGENDR,Normal_or_Under,0.0144145,mlp,probabilidade,4,0.0757578
+DIQ010,Normal_or_Under,0.0207013,mlp,probabilidade,5,0.0726721
+SMQ040,Normal_or_Under,0.0287262,mlp,probabilidade,6,0.0630657
+BPQ080,Normal_or_Under,0.0279851,mlp,probabilidade,7,0.0619815
+MCQ300C,Normal_or_Under,0.0259444,mlp,probabilidade,8,0.0589435
+RIDAGEYR,Normal_or_Under,0.00659466,mlp,probabilidade,9,0.056938
+DR1_320Z,Normal_or_Under,0.0216797,mlp,probabilidade,10,0.0514886
+DMDMARTL,Normal_or_Under,0.0198454,mlp,probabilidade,11,0.0496528
+PAD680,Normal_or_Under,0.0139725,mlp,probabilidade,12,0.0440449
+PAQ650,Normal_or_Under,0.0182197,mlp,probabilidade,13,0.0408634
+DR1TCAFF,Normal_or_Under,0.0144039,mlp,probabilidade,14,0.0383214
+SMQ020,Normal_or_Under,0.00836613,mlp,probabilidade,15,0.0371497
+DR1TTFAT,Normal_or_Under,0.0150748,mlp,probabilidade,16,0.0342987
+DPQ050,Normal_or_Under,0.00898999,mlp,probabilidade,17,0.0317417
+DR1TNUMF,Normal_or_Under,0.0120926,mlp,probabilidade,18,0.0313282
+ALQ130,Normal_or_Under,0.00833826,mlp,probabilidade,19,0.0301543
+DBQ197,Normal_or_Under,0.00891661,mlp,probabilidade,20,0.0300971
+PCT_SUGR,Normal_or_Under,0.0106902,mlp,probabilidade,21,0.0298526
+PCT_FAT,Normal_or_Under,0.011977,mlp,probabilidade,22,0.0297428
+DR1TSODI,Normal_or_Under,0.00604673,mlp,probabilidade,23,0.028107
+PCT_CARB,Normal_or_Under,0.00972013,mlp,probabilidade,24,0.0275663
+DBD900,Normal_or_Under,0.0102987,mlp,probabilidade,25,0.0255389
+DR1TPROT,Normal_or_Under,0.00704504,mlp,probabilidade,26,0.0252551
+DR1TCHOL,Normal_or_Under,0.01004,mlp,probabilidade,27,0.0233338
+DR1DRSTZ,Normal_or_Under,0.00796011,mlp,probabilidade,28,0.0222976
+PAQ620,Normal_or_Under,0.00914624,mlp,probabilidade,29,0.0218907
+INDFMPIR,Normal_or_Under,0.00684901,mlp,probabilidade,30,0.0214158
+DMDEDUC2,Normal_or_Under,0.00913627,mlp,probabilidade,31,0.0205617
+PAQ605,Normal_or_Under,0.00925492,mlp,probabilidade,32,0.0191935
+FIBER_DENSITY,Normal_or_Under,0.00495945,mlp,probabilidade,33,0.0190305
+DR1TPFAT,Normal_or_Under,0.00822006,mlp,probabilidade,34,0.0188888
+MCQ010,Normal_or_Under,0.00420283,mlp,probabilidade,35,0.0186165
+SLEEP_HRS,Normal_or_Under,0.00745737,mlp,probabilidade,36,0.0177995
+DR1TCARB,Normal_or_Under,0.00720322,mlp,probabilidade,37,0.017085
+DR1TSUGR,Normal_or_Under,0.0039027,mlp,probabilidade,38,0.0168992
+DR1TKCAL,Normal_or_Under,0.0055987,mlp,probabilidade,39,0.0159041
+PAQ635,Normal_or_Under,0.00590044,mlp,probabilidade,40,0.0156921
+PHQ9_SCORE,Normal_or_Under,0.00467395,mlp,probabilidade,41,0.0156426
+MIN_TRANS_WK,Normal_or_Under,0.00366938,mlp,probabilidade,42,0.0150485
+PCT_PROT,Normal_or_Under,0.00544305,mlp,probabilidade,43,0.0145464
+HIQ011,Normal_or_Under,0.00470786,mlp,probabilidade,44,0.0143146
+PAQ665,Normal_or_Under,0.00427412,mlp,probabilidade,45,0.014285
+DR1TFIBE,Normal_or_Under,0.00474985,mlp,probabilidade,46,0.0140133
+DR1TMFAT,Normal_or_Under,0.00438305,mlp,probabilidade,47,0.0135367
+DR1TSFAT,Normal_or_Under,0.00434748,mlp,probabilidade,48,0.0126764
+MCQ300A,Normal_or_Under,0.00365533,mlp,probabilidade,49,0.0125445
+MIN_LEISURE_WK,Normal_or_Under,0.00415864,mlp,probabilidade,50,0.0125233
+DR1TALCO,Normal_or_Under,0.00374267,mlp,probabilidade,51,0.0104658
+DBD895,Normal_or_Under,0.00261088,mlp,probabilidade,52,0.00960397
+MIN_WORK_WK,Normal_or_Under,0.0033398,mlp,probabilidade,53,0.00882264
+DBD910,Normal_or_Under,0.00290887,mlp,probabilidade,54,0.00807429
+DBD905,Normal_or_Under,0.00225532,mlp,probabilidade,55,0.00666437
+BPQ020,Overweight,0.0109996,mlp,probabilidade,1,0.119608
+RIDRETH1,Overweight,0.0221971,mlp,probabilidade,2,0.109835
+DBQ700,Overweight,0.0142057,mlp,probabilidade,3,0.0863717
+RIAGENDR,Overweight,0.0376888,mlp,probabilidade,4,0.0757578
+DIQ010,Overweight,0.0160837,mlp,probabilidade,5,0.0726721
+SMQ040,Overweight,0.00888047,mlp,probabilidade,6,0.0630657
+BPQ080,Overweight,0.0193064,mlp,probabilidade,7,0.0619815
+MCQ300C,Overweight,0.00608232,mlp,probabilidade,8,0.0589435
+RIDAGEYR,Overweight,0.0263016,mlp,probabilidade,9,0.056938
+DR1_320Z,Overweight,0.00712883,mlp,probabilidade,10,0.0514886
+DMDMARTL,Overweight,0.0171218,mlp,probabilidade,11,0.0496528
+PAD680,Overweight,0.00865775,mlp,probabilidade,12,0.0440449
+PAQ650,Overweight,0.00379892,mlp,probabilidade,13,0.0408634
+DR1TCAFF,Overweight,0.00995731,mlp,probabilidade,14,0.0383214
+SMQ020,Overweight,0.0102771,mlp,probabilidade,15,0.0371497
+DR1TTFAT,Overweight,0.00513239,mlp,probabilidade,16,0.0342987
+DPQ050,Overweight,0.00767118,mlp,probabilidade,17,0.0317417
+DR1TNUMF,Overweight,0.00494307,mlp,probabilidade,18,0.0313282
+ALQ130,Overweight,0.00954186,mlp,probabilidade,19,0.0301543
+DBQ197,Overweight,0.0103971,mlp,probabilidade,20,0.0300971
+PCT_SUGR,Overweight,0.0054345,mlp,probabilidade,21,0.0298526
+PCT_FAT,Overweight,0.00396903,mlp,probabilidade,22,0.0297428
+DR1TSODI,Overweight,0.00953055,mlp,probabilidade,23,0.028107
+PCT_CARB,Overweight,0.005139,mlp,probabilidade,24,0.0275663
+DBD900,Overweight,0.00469955,mlp,probabilidade,25,0.0255389
+DR1TPROT,Overweight,0.00813093,mlp,probabilidade,26,0.0252551
+DR1TCHOL,Overweight,0.00424192,mlp,probabilidade,27,0.0233338
+DR1DRSTZ,Overweight,0.00381131,mlp,probabilidade,28,0.0222976
+PAQ620,Overweight,0.00366074,mlp,probabilidade,29,0.0218907
+INDFMPIR,Overweight,0.00810743,mlp,probabilidade,30,0.0214158
+DMDEDUC2,Overweight,0.00669441,mlp,probabilidade,31,0.0205617
+PAQ605,Overweight,0.00351999,mlp,probabilidade,32,0.0191935
+FIBER_DENSITY,Overweight,0.00557265,mlp,probabilidade,33,0.0190305
+DR1TPFAT,Overweight,0.0050678,mlp,probabilidade,34,0.0188888
+MCQ010,Overweight,0.00521744,mlp,probabilidade,35,0.0186165
+SLEEP_HRS,Overweight,0.00295321,mlp,probabilidade,36,0.0177995
+DR1TCARB,Overweight,0.00690974,mlp,probabilidade,37,0.017085
+DR1TSUGR,Overweight,0.00676353,mlp,probabilidade,38,0.0168992
+DR1TKCAL,Overweight,0.00603665,mlp,probabilidade,39,0.0159041
+PAQ635,Overweight,0.00593192,mlp,probabilidade,40,0.0156921
+PHQ9_SCORE,Overweight,0.00646971,mlp,probabilidade,41,0.0156426
+MIN_TRANS_WK,Overweight,0.00486859,mlp,probabilidade,42,0.0150485
+PCT_PROT,Overweight,0.00456465,mlp,probabilidade,43,0.0145464
+HIQ011,Overweight,0.00585611,mlp,probabilidade,44,0.0143146
+PAQ665,Overweight,0.00504492,mlp,probabilidade,45,0.014285
+DR1TFIBE,Overweight,0.00441023,mlp,probabilidade,46,0.0140133
+DR1TMFAT,Overweight,0.00404767,mlp,probabilidade,47,0.0135367
+DR1TSFAT,Overweight,0.00474889,mlp,probabilidade,48,0.0126764
+MCQ300A,Overweight,0.0047594,mlp,probabilidade,49,0.0125445
+MIN_LEISURE_WK,Overweight,0.00307746,mlp,probabilidade,50,0.0125233
+DR1TALCO,Overweight,0.00301842,mlp,probabilidade,51,0.0104658
+DBD895,Overweight,0.00318158,mlp,probabilidade,52,0.00960397
+MIN_WORK_WK,Overweight,0.00236109,mlp,probabilidade,53,0.00882264
+DBD910,Overweight,0.001927,mlp,probabilidade,54,0.00807429
+DBD905,Overweight,0.00204578,mlp,probabilidade,55,0.00666437
+BPQ020,Obesity,0.0589194,mlp,probabilidade,1,0.119608
+RIDRETH1,Obesity,0.0400374,mlp,probabilidade,2,0.109835
+DBQ700,Obesity,0.0427147,mlp,probabilidade,3,0.0863717
+RIAGENDR,Obesity,0.0236545,mlp,probabilidade,4,0.0757578
+DIQ010,Obesity,0.0358871,mlp,probabilidade,5,0.0726721
+SMQ040,Obesity,0.025459,mlp,probabilidade,6,0.0630657
+BPQ080,Obesity,0.0146899,mlp,probabilidade,7,0.0619815
+MCQ300C,Obesity,0.0269168,mlp,probabilidade,8,0.0589435
+RIDAGEYR,Obesity,0.0240418,mlp,probabilidade,9,0.056938
+DR1_320Z,Obesity,0.0226801,mlp,probabilidade,10,0.0514886
+DMDMARTL,Obesity,0.0126855,mlp,probabilidade,11,0.0496528
+PAD680,Obesity,0.0214147,mlp,probabilidade,12,0.0440449
+PAQ650,Obesity,0.0188448,mlp,probabilidade,13,0.0408634
+DR1TCAFF,Obesity,0.0139602,mlp,probabilidade,14,0.0383214
+SMQ020,Obesity,0.0185064,mlp,probabilidade,15,0.0371497
+DR1TTFAT,Obesity,0.0140915,mlp,probabilidade,16,0.0342987
+DPQ050,Obesity,0.0150805,mlp,probabilidade,17,0.0317417
+DR1TNUMF,Obesity,0.0142925,mlp,probabilidade,18,0.0313282
+ALQ130,Obesity,0.0122741,mlp,probabilidade,19,0.0301543
+DBQ197,Obesity,0.0107834,mlp,probabilidade,20,0.0300971
+PCT_SUGR,Obesity,0.0137279,mlp,probabilidade,21,0.0298526
+PCT_FAT,Obesity,0.0137967,mlp,probabilidade,22,0.0297428
+DR1TSODI,Obesity,0.0125298,mlp,probabilidade,23,0.028107
+PCT_CARB,Obesity,0.0127072,mlp,probabilidade,24,0.0275663
+DBD900,Obesity,0.0105406,mlp,probabilidade,25,0.0255389
+DR1TPROT,Obesity,0.0100791,mlp,probabilidade,26,0.0252551
+DR1TCHOL,Obesity,0.00905192,mlp,probabilidade,27,0.0233338
+DR1DRSTZ,Obesity,0.0105262,mlp,probabilidade,28,0.0222976
+PAQ620,Obesity,0.0090837,mlp,probabilidade,29,0.0218907
+INDFMPIR,Obesity,0.00645932,mlp,probabilidade,30,0.0214158
+DMDEDUC2,Obesity,0.004731,mlp,probabilidade,31,0.0205617
+PAQ605,Obesity,0.00641864,mlp,probabilidade,32,0.0191935
+FIBER_DENSITY,Obesity,0.00849838,mlp,probabilidade,33,0.0190305
+DR1TPFAT,Obesity,0.00560091,mlp,probabilidade,34,0.0188888
+MCQ010,Obesity,0.00919619,mlp,probabilidade,35,0.0186165
+SLEEP_HRS,Obesity,0.00738893,mlp,probabilidade,36,0.0177995
+DR1TCARB,Obesity,0.00297204,mlp,probabilidade,37,0.017085
+DR1TSUGR,Obesity,0.00623294,mlp,probabilidade,38,0.0168992
+DR1TKCAL,Obesity,0.00426873,mlp,probabilidade,39,0.0159041
+PAQ635,Obesity,0.00385976,mlp,probabilidade,40,0.0156921
+PHQ9_SCORE,Obesity,0.0044989,mlp,probabilidade,41,0.0156426
+MIN_TRANS_WK,Obesity,0.00651055,mlp,probabilidade,42,0.0150485
+PCT_PROT,Obesity,0.0045387,mlp,probabilidade,43,0.0145464
+HIQ011,Obesity,0.00375065,mlp,probabilidade,44,0.0143146
+PAQ665,Obesity,0.004966,mlp,probabilidade,45,0.014285
+DR1TFIBE,Obesity,0.00485325,mlp,probabilidade,46,0.0140133
+DR1TMFAT,Obesity,0.005106,mlp,probabilidade,47,0.0135367
+DR1TSFAT,Obesity,0.00358007,mlp,probabilidade,48,0.0126764
+MCQ300A,Obesity,0.00412979,mlp,probabilidade,49,0.0125445
+MIN_LEISURE_WK,Obesity,0.00528716,mlp,probabilidade,50,0.0125233
+DR1TALCO,Obesity,0.00370466,mlp,probabilidade,51,0.0104658
+DBD895,Obesity,0.00381151,mlp,probabilidade,52,0.00960397
+MIN_WORK_WK,Obesity,0.00312174,mlp,probabilidade,53,0.00882264
+DBD910,Obesity,0.00323841,mlp,probabilidade,54,0.00807429
+DBD905,Obesity,0.00236327,mlp,probabilidade,55,0.00666437
+BPQ020,Normal_or_Under,0.0486596,neural_net,probabilidade,1,0.124354
+RIDRETH1,Normal_or_Under,0.049723,neural_net,probabilidade,2,0.113011
+DBQ700,Normal_or_Under,0.0360987,neural_net,probabilidade,3,0.0965796
+SMQ040,Normal_or_Under,0.0413578,neural_net,probabilidade,4,0.0873657
+RIAGENDR,Normal_or_Under,0.0142821,neural_net,probabilidade,5,0.0775764
+RIDAGEYR,Normal_or_Under,0.0176095,neural_net,probabilidade,6,0.0743909
+DIQ010,Normal_or_Under,0.019465,neural_net,probabilidade,7,0.0624417
+BPQ080,Normal_or_Under,0.0242136,neural_net,probabilidade,8,0.0561157
+MCQ300C,Normal_or_Under,0.0211387,neural_net,probabilidade,9,0.0515971
+DR1_320Z,Normal_or_Under,0.024185,neural_net,probabilidade,10,0.0503916
+DMDMARTL,Normal_or_Under,0.0192158,neural_net,probabilidade,11,0.045112
+PAD680,Normal_or_Under,0.0134127,neural_net,probabilidade,12,0.0417092
+PAQ650,Normal_or_Under,0.0119373,neural_net,probabilidade,13,0.0379385
+DR1TNUMF,Normal_or_Under,0.0150049,neural_net,probabilidade,14,0.0372761
+DPQ050,Normal_or_Under,0.0117817,neural_net,probabilidade,15,0.0347124
+ALQ130,Normal_or_Under,0.0140152,neural_net,probabilidade,16,0.0339827
+DR1TCAFF,Normal_or_Under,0.0128354,neural_net,probabilidade,17,0.0291392
+PCT_FAT,Normal_or_Under,0.0123098,neural_net,probabilidade,18,0.0285135
+DR1TSODI,Normal_or_Under,0.00405394,neural_net,probabilidade,19,0.0247984
+PHQ9_SCORE,Normal_or_Under,0.0103356,neural_net,probabilidade,20,0.0224653
+PAQ620,Normal_or_Under,0.00566057,neural_net,probabilidade,21,0.0215834
+SLEEP_HRS,Normal_or_Under,0.0100728,neural_net,probabilidade,22,0.0205948
+DBQ197,Normal_or_Under,0.00726911,neural_net,probabilidade,23,0.0205141
+DBD900,Normal_or_Under,0.00803701,neural_net,probabilidade,24,0.0202111
+DR1TPROT,Normal_or_Under,0.00256268,neural_net,probabilidade,25,0.0194216
+PCT_PROT,Normal_or_Under,0.00377902,neural_net,probabilidade,26,0.0186164
+HIQ011,Normal_or_Under,0.00413275,neural_net,probabilidade,27,0.0180941
+PAQ635,Normal_or_Under,0.00866302,neural_net,probabilidade,28,0.0179793
+DR1TCHOL,Normal_or_Under,0.00656769,neural_net,probabilidade,29,0.0178646
+INDFMPIR,Normal_or_Under,0.00543698,neural_net,probabilidade,30,0.0164278
+MCQ010,Normal_or_Under,0.00418665,neural_net,probabilidade,31,0.0156731
+PAQ605,Normal_or_Under,0.00640326,neural_net,probabilidade,32,0.0151996
+MIN_LEISURE_WK,Normal_or_Under,0.00456039,neural_net,probabilidade,33,0.0137483
+DMDEDUC2,Normal_or_Under,0.00522052,neural_net,probabilidade,34,0.0135555
+PCT_CARB,Normal_or_Under,0.00335352,neural_net,probabilidade,35,0.0135092
+MCQ300A,Normal_or_Under,0.00441768,neural_net,probabilidade,36,0.0135022
+DR1TFIBE,Normal_or_Under,0.00535845,neural_net,probabilidade,37,0.0132871
+DR1TPFAT,Normal_or_Under,0.00530753,neural_net,probabilidade,38,0.0132508
+PCT_SUGR,Normal_or_Under,0.00604855,neural_net,probabilidade,39,0.013177
+SMQ020,Normal_or_Under,0.00457732,neural_net,probabilidade,40,0.012424
+DR1TCARB,Normal_or_Under,0.00443706,neural_net,probabilidade,41,0.0119984
+DR1TALCO,Normal_or_Under,0.00232038,neural_net,probabilidade,42,0.0109367
+DR1TSFAT,Normal_or_Under,0.00357151,neural_net,probabilidade,43,0.0108843
+MIN_WORK_WK,Normal_or_Under,0.00258284,neural_net,probabilidade,44,0.00994363
+PAQ665,Normal_or_Under,0.00368349,neural_net,probabilidade,45,0.00957219
+DBD895,Normal_or_Under,0.00352667,neural_net,probabilidade,46,0.00948618
+DR1TMFAT,Normal_or_Under,0.0031163,neural_net,probabilidade,47,0.00933518
+DR1TKCAL,Normal_or_Under,0.00349791,neural_net,probabilidade,48,0.00912072
+FIBER_DENSITY,Normal_or_Under,0.00352226,neural_net,probabilidade,49,0.00909203
+DBD910,Normal_or_Under,0.0024449,neural_net,probabilidade,50,0.00876341
+DR1TTFAT,Normal_or_Under,0.00228316,neural_net,probabilidade,51,0.00858132
+DR1TSUGR,Normal_or_Under,0.00321548,neural_net,probabilidade,52,0.00815773
+MIN_TRANS_WK,Normal_or_Under,0.00251999,neural_net,probabilidade,53,0.00761209
+DBD905,Normal_or_Under,0.00154803,neural_net,probabilidade,54,0.0042258
+DR1DRSTZ,Normal_or_Under,0.00128025,neural_net,probabilidade,55,0.00361898
+BPQ020,Overweight,0.0138348,neural_net,probabilidade,1,0.124354
+RIDRETH1,Overweight,0.0204548,neural_net,probabilidade,2,0.113011
+DBQ700,Overweight,0.0135339,neural_net,probabilidade,3,0.0965796
+SMQ040,Overweight,0.00671662,neural_net,probabilidade,4,0.0873657
+RIAGENDR,Overweight,0.0364785,neural_net,probabilidade,5,0.0775764
+RIDAGEYR,Overweight,0.0276234,neural_net,probabilidade,6,0.0743909
+DIQ010,Overweight,0.0118528,neural_net,probabilidade,7,0.0624417
+BPQ080,Overweight,0.0204931,neural_net,probabilidade,8,0.0561157
+MCQ300C,Overweight,0.00559006,neural_net,probabilidade,9,0.0515971
+DR1_320Z,Overweight,0.00495387,neural_net,probabilidade,10,0.0503916
+DMDMARTL,Overweight,0.0106157,neural_net,probabilidade,11,0.045112
+PAD680,Overweight,0.00753248,neural_net,probabilidade,12,0.0417092
+PAQ650,Overweight,0.00704058,neural_net,probabilidade,13,0.0379385
+DR1TNUMF,Overweight,0.00447809,neural_net,probabilidade,14,0.0372761
+DPQ050,Overweight,0.00589879,neural_net,probabilidade,15,0.0347124
+ALQ130,Overweight,0.00403614,neural_net,probabilidade,16,0.0339827
+DR1TCAFF,Overweight,0.00397148,neural_net,probabilidade,17,0.0291392
+PCT_FAT,Overweight,0.00235432,neural_net,probabilidade,18,0.0285135
+DR1TSODI,Overweight,0.00899888,neural_net,probabilidade,19,0.0247984
+PHQ9_SCORE,Overweight,0.00723855,neural_net,probabilidade,20,0.0224653
+PAQ620,Overweight,0.00527634,neural_net,probabilidade,21,0.0215834
+SLEEP_HRS,Overweight,0.00351985,neural_net,probabilidade,22,0.0205948
+DBQ197,Overweight,0.00701287,neural_net,probabilidade,23,0.0205141
+DBD900,Overweight,0.00439051,neural_net,probabilidade,24,0.0202111
+DR1TPROT,Overweight,0.00773622,neural_net,probabilidade,25,0.0194216
+PCT_PROT,Overweight,0.00580289,neural_net,probabilidade,26,0.0186164
+HIQ011,Overweight,0.00806305,neural_net,probabilidade,27,0.0180941
+PAQ635,Overweight,0.00190941,neural_net,probabilidade,28,0.0179793
+DR1TCHOL,Overweight,0.00269872,neural_net,probabilidade,29,0.0178646
+INDFMPIR,Overweight,0.00534698,neural_net,probabilidade,30,0.0164278
+MCQ010,Overweight,0.00365665,neural_net,probabilidade,31,0.0156731
+PAQ605,Overweight,0.00198775,neural_net,probabilidade,32,0.0151996
+MIN_LEISURE_WK,Overweight,0.00253406,neural_net,probabilidade,33,0.0137483
+DMDEDUC2,Overweight,0.00377895,neural_net,probabilidade,34,0.0135555
+PCT_CARB,Overweight,0.00405813,neural_net,probabilidade,35,0.0135092
+MCQ300A,Overweight,0.00434553,neural_net,probabilidade,36,0.0135022
+DR1TFIBE,Overweight,0.00224867,neural_net,probabilidade,37,0.0132871
+DR1TPFAT,Overweight,0.00267278,neural_net,probabilidade,38,0.0132508
+PCT_SUGR,Overweight,0.00302943,neural_net,probabilidade,39,0.013177
+SMQ020,Overweight,0.00202648,neural_net,probabilidade,40,0.012424
+DR1TCARB,Overweight,0.00355113,neural_net,probabilidade,41,0.0119984
+DR1TALCO,Overweight,0.00374974,neural_net,probabilidade,42,0.0109367
+DR1TSFAT,Overweight,0.00280705,neural_net,probabilidade,43,0.0108843
+MIN_WORK_WK,Overweight,0.00302381,neural_net,probabilidade,44,0.00994363
+PAQ665,Overweight,0.00192562,neural_net,probabilidade,45,0.00957219
+DBD895,Overweight,0.00266674,neural_net,probabilidade,46,0.00948618
+DR1TMFAT,Overweight,0.00212546,neural_net,probabilidade,47,0.00933518
+DR1TKCAL,Overweight,0.00216463,neural_net,probabilidade,48,0.00912072
+FIBER_DENSITY,Overweight,0.00277173,neural_net,probabilidade,49,0.00909203
+DBD910,Overweight,0.00224071,neural_net,probabilidade,50,0.00876341
+DR1TTFAT,Overweight,0.00255647,neural_net,probabilidade,51,0.00858132
+DR1TSUGR,Overweight,0.00236015,neural_net,probabilidade,52,0.00815773
+MIN_TRANS_WK,Overweight,0.00146028,neural_net,probabilidade,53,0.00761209
+DBD905,Overweight,0.00107609,neural_net,probabilidade,54,0.0042258
+DR1DRSTZ,Overweight,0.00118435,neural_net,probabilidade,55,0.00361898
+BPQ020,Obesity,0.0618598,neural_net,probabilidade,1,0.124354
+RIDRETH1,Obesity,0.0428333,neural_net,probabilidade,2,0.113011
+DBQ700,Obesity,0.046947,neural_net,probabilidade,3,0.0965796
+SMQ040,Obesity,0.0392913,neural_net,probabilidade,4,0.0873657
+RIAGENDR,Obesity,0.0268158,neural_net,probabilidade,5,0.0775764
+RIDAGEYR,Obesity,0.0291581,neural_net,probabilidade,6,0.0743909
+DIQ010,Obesity,0.031124,neural_net,probabilidade,7,0.0624417
+BPQ080,Obesity,0.0114089,neural_net,probabilidade,8,0.0561157
+MCQ300C,Obesity,0.0248684,neural_net,probabilidade,9,0.0515971
+DR1_320Z,Obesity,0.0212527,neural_net,probabilidade,10,0.0503916
+DMDMARTL,Obesity,0.0152804,neural_net,probabilidade,11,0.045112
+PAD680,Obesity,0.0207639,neural_net,probabilidade,12,0.0417092
+PAQ650,Obesity,0.0189606,neural_net,probabilidade,13,0.0379385
+DR1TNUMF,Obesity,0.0177931,neural_net,probabilidade,14,0.0372761
+DPQ050,Obesity,0.017032,neural_net,probabilidade,15,0.0347124
+ALQ130,Obesity,0.0159313,neural_net,probabilidade,16,0.0339827
+DR1TCAFF,Obesity,0.0123324,neural_net,probabilidade,17,0.0291392
+PCT_FAT,Obesity,0.0138494,neural_net,probabilidade,18,0.0285135
+DR1TSODI,Obesity,0.0117456,neural_net,probabilidade,19,0.0247984
+PHQ9_SCORE,Obesity,0.00489116,neural_net,probabilidade,20,0.0224653
+PAQ620,Obesity,0.0106465,neural_net,probabilidade,21,0.0215834
+SLEEP_HRS,Obesity,0.00700213,neural_net,probabilidade,22,0.0205948
+DBQ197,Obesity,0.00623211,neural_net,probabilidade,23,0.0205141
+DBD900,Obesity,0.00778354,neural_net,probabilidade,24,0.0202111
+DR1TPROT,Obesity,0.00912267,neural_net,probabilidade,25,0.0194216
+PCT_PROT,Obesity,0.00903447,neural_net,probabilidade,26,0.0186164
+HIQ011,Obesity,0.00589829,neural_net,probabilidade,27,0.0180941
+PAQ635,Obesity,0.00740689,neural_net,probabilidade,28,0.0179793
+DR1TCHOL,Obesity,0.00859815,neural_net,probabilidade,29,0.0178646
+INDFMPIR,Obesity,0.00564382,neural_net,probabilidade,30,0.0164278
+MCQ010,Obesity,0.00782979,neural_net,probabilidade,31,0.0156731
+PAQ605,Obesity,0.00680857,neural_net,probabilidade,32,0.0151996
+MIN_LEISURE_WK,Obesity,0.00665389,neural_net,probabilidade,33,0.0137483
+DMDEDUC2,Obesity,0.00455601,neural_net,probabilidade,34,0.0135555
+PCT_CARB,Obesity,0.00609757,neural_net,probabilidade,35,0.0135092
+MCQ300A,Obesity,0.00473896,neural_net,probabilidade,36,0.0135022
+DR1TFIBE,Obesity,0.00567994,neural_net,probabilidade,37,0.0132871
+DR1TPFAT,Obesity,0.00527047,neural_net,probabilidade,38,0.0132508
+PCT_SUGR,Obesity,0.00409902,neural_net,probabilidade,39,0.013177
+SMQ020,Obesity,0.00582019,neural_net,probabilidade,40,0.012424
+DR1TCARB,Obesity,0.00401021,neural_net,probabilidade,41,0.0119984
+DR1TALCO,Obesity,0.00486662,neural_net,probabilidade,42,0.0109367
+DR1TSFAT,Obesity,0.00450572,neural_net,probabilidade,43,0.0108843
+MIN_WORK_WK,Obesity,0.00433698,neural_net,probabilidade,44,0.00994363
+PAQ665,Obesity,0.00396308,neural_net,probabilidade,45,0.00957219
+DBD895,Obesity,0.00329277,neural_net,probabilidade,46,0.00948618
+DR1TMFAT,Obesity,0.00409342,neural_net,probabilidade,47,0.00933518
+DR1TKCAL,Obesity,0.00345818,neural_net,probabilidade,48,0.00912072
+FIBER_DENSITY,Obesity,0.00279804,neural_net,probabilidade,49,0.00909203
+DBD910,Obesity,0.00407779,neural_net,probabilidade,50,0.00876341
+DR1TTFAT,Obesity,0.00374169,neural_net,probabilidade,51,0.00858132
+DR1TSUGR,Obesity,0.00258211,neural_net,probabilidade,52,0.00815773
+MIN_TRANS_WK,Obesity,0.00363181,neural_net,probabilidade,53,0.00761209
+DBD905,Obesity,0.00160168,neural_net,probabilidade,54,0.0042258
+DR1DRSTZ,Obesity,0.00115437,neural_net,probabilidade,55,0.00361898
+BPQ020,Normal_or_Under,0.0498311,random_forest,probabilidade,1,0.10923
+DBQ700,Normal_or_Under,0.0313972,random_forest,probabilidade,2,0.0832746
+RIDRETH1,Normal_or_Under,0.0362084,random_forest,probabilidade,3,0.0760241
+RIDAGEYR,Normal_or_Under,0.0287255,random_forest,probabilidade,4,0.0710515
+DIQ010,Normal_or_Under,0.0184585,random_forest,probabilidade,5,0.0538469
+RIAGENDR,Normal_or_Under,0.00870119,random_forest,probabilidade,6,0.0356174
+SMQ040,Normal_or_Under,0.0168252,random_forest,probabilidade,7,0.0354687
+MCQ300C,Normal_or_Under,0.0108049,random_forest,probabilidade,8,0.0280816
+DR1_320Z,Normal_or_Under,0.0100798,random_forest,probabilidade,9,0.0247661
+DPQ050,Normal_or_Under,0.00567004,random_forest,probabilidade,10,0.0208253
+BPQ080,Normal_or_Under,0.00862355,random_forest,probabilidade,11,0.0190165
+PAD680,Normal_or_Under,0.00438599,random_forest,probabilidade,12,0.0179006
+MIN_LEISURE_WK,Normal_or_Under,0.00479765,random_forest,probabilidade,13,0.0148577
+DR1TNUMF,Normal_or_Under,0.00537713,random_forest,probabilidade,14,0.0138239
+DR1TALCO,Normal_or_Under,0.00395387,random_forest,probabilidade,15,0.0131661
+PCT_FAT,Normal_or_Under,0.00410004,random_forest,probabilidade,16,0.0126118
+FIBER_DENSITY,Normal_or_Under,0.00390827,random_forest,probabilidade,17,0.0119163
+DR1TFIBE,Normal_or_Under,0.00356666,random_forest,probabilidade,18,0.0119041
+DMDEDUC2,Normal_or_Under,0.00461433,random_forest,probabilidade,19,0.0116283
+DR1TCHOL,Normal_or_Under,0.00439368,random_forest,probabilidade,20,0.0113845
+PHQ9_SCORE,Normal_or_Under,0.00210585,random_forest,probabilidade,21,0.0113367
+DR1TCAFF,Normal_or_Under,0.00412813,random_forest,probabilidade,22,0.0109409
+INDFMPIR,Normal_or_Under,0.00350826,random_forest,probabilidade,23,0.0109105
+DMDMARTL,Normal_or_Under,0.00444229,random_forest,probabilidade,24,0.0105155
+DR1TSODI,Normal_or_Under,0.00277043,random_forest,probabilidade,25,0.0102342
+DR1TSFAT,Normal_or_Under,0.00398395,random_forest,probabilidade,26,0.0101122
+PCT_PROT,Normal_or_Under,0.00335918,random_forest,probabilidade,27,0.00929753
+MIN_TRANS_WK,Normal_or_Under,0.0035263,random_forest,probabilidade,28,0.0085187
+PAQ650,Normal_or_Under,0.00342179,random_forest,probabilidade,29,0.00848197
+MIN_WORK_WK,Normal_or_Under,0.00301685,random_forest,probabilidade,30,0.00789774
+PCT_CARB,Normal_or_Under,0.00256785,random_forest,probabilidade,31,0.00732397
+DBD895,Normal_or_Under,0.0025352,random_forest,probabilidade,32,0.00726982
+PCT_SUGR,Normal_or_Under,0.00231335,random_forest,probabilidade,33,0.00720858
+DR1TPFAT,Normal_or_Under,0.00222287,random_forest,probabilidade,34,0.00701914
+DR1TTFAT,Normal_or_Under,0.00259724,random_forest,probabilidade,35,0.00690271
+SLEEP_HRS,Normal_or_Under,0.00228795,random_forest,probabilidade,36,0.00667947
+DR1TCARB,Normal_or_Under,0.00232736,random_forest,probabilidade,37,0.00661672
+DBD900,Normal_or_Under,0.00242163,random_forest,probabilidade,38,0.00658488
+DR1TMFAT,Normal_or_Under,0.00240905,random_forest,probabilidade,39,0.00657279
+DR1TPROT,Normal_or_Under,0.00208216,random_forest,probabilidade,40,0.00635524
+DR1TSUGR,Normal_or_Under,0.00217106,random_forest,probabilidade,41,0.00635021
+DR1TKCAL,Normal_or_Under,0.00193789,random_forest,probabilidade,42,0.00602964
+DBD910,Normal_or_Under,0.00218036,random_forest,probabilidade,43,0.00552989
+DBQ197,Normal_or_Under,0.00159261,random_forest,probabilidade,44,0.00552869
+ALQ130,Normal_or_Under,0.00214051,random_forest,probabilidade,45,0.00549346
+MCQ010,Normal_or_Under,0.000962175,random_forest,probabilidade,46,0.00414557
+SMQ020,Normal_or_Under,0.00136723,random_forest,probabilidade,47,0.00369189
+DBD905,Normal_or_Under,0.00107217,random_forest,probabilidade,48,0.00367848
+PAQ635,Normal_or_Under,0.00107198,random_forest,probabilidade,49,0.00273273
+PAQ620,Normal_or_Under,0.000915465,random_forest,probabilidade,50,0.00258083
+PAQ665,Normal_or_Under,0.00086887,random_forest,probabilidade,51,0.00240432
+MCQ300A,Normal_or_Under,0.00058056,random_forest,probabilidade,52,0.00222768
+HIQ011,Normal_or_Under,0.000642345,random_forest,probabilidade,53,0.00219266
+PAQ605,Normal_or_Under,0.00065087,random_forest,probabilidade,54,0.00183549
+DR1DRSTZ,Normal_or_Under,0.00022814,random_forest,probabilidade,55,0.00080941
+BPQ020,Overweight,0.00980677,random_forest,probabilidade,1,0.10923
+DBQ700,Overweight,0.0127578,random_forest,probabilidade,2,0.0832746
+RIDRETH1,Overweight,0.0105243,random_forest,probabilidade,3,0.0760241
+RIDAGEYR,Overweight,0.0175995,random_forest,probabilidade,4,0.0710515
+DIQ010,Overweight,0.00870511,random_forest,probabilidade,5,0.0538469
+RIAGENDR,Overweight,0.0171151,random_forest,probabilidade,6,0.0356174
+SMQ040,Overweight,0.00367622,random_forest,probabilidade,7,0.0354687
+MCQ300C,Overweight,0.0043239,random_forest,probabilidade,8,0.0280816
+DR1_320Z,Overweight,0.00345582,random_forest,probabilidade,9,0.0247661
+DPQ050,Overweight,0.0049758,random_forest,probabilidade,10,0.0208253
+BPQ080,Overweight,0.00586929,random_forest,probabilidade,11,0.0190165
+PAD680,Overweight,0.00482559,random_forest,probabilidade,12,0.0179006
+MIN_LEISURE_WK,Overweight,0.00320772,random_forest,probabilidade,13,0.0148577
+DR1TNUMF,Overweight,0.00237462,random_forest,probabilidade,14,0.0138239
+DR1TALCO,Overweight,0.00277039,random_forest,probabilidade,15,0.0131661
+PCT_FAT,Overweight,0.00294803,random_forest,probabilidade,16,0.0126118
+FIBER_DENSITY,Overweight,0.00330348,random_forest,probabilidade,17,0.0119163
+DR1TFIBE,Overweight,0.00334845,random_forest,probabilidade,18,0.0119041
+DMDEDUC2,Overweight,0.00290063,random_forest,probabilidade,19,0.0116283
+DR1TCHOL,Overweight,0.00282199,random_forest,probabilidade,20,0.0113845
+PHQ9_SCORE,Overweight,0.0046021,random_forest,probabilidade,21,0.0113367
+DR1TCAFF,Overweight,0.00378563,random_forest,probabilidade,22,0.0109409
+INDFMPIR,Overweight,0.0033807,random_forest,probabilidade,23,0.0109105
+DMDMARTL,Overweight,0.00347405,random_forest,probabilidade,24,0.0105155
+DR1TSODI,Overweight,0.00351035,random_forest,probabilidade,25,0.0102342
+DR1TSFAT,Overweight,0.00255709,random_forest,probabilidade,26,0.0101122
+PCT_PROT,Overweight,0.00314607,random_forest,probabilidade,27,0.00929753
+MIN_TRANS_WK,Overweight,0.00144756,random_forest,probabilidade,28,0.0085187
+PAQ650,Overweight,0.00147582,random_forest,probabilidade,29,0.00848197
+MIN_WORK_WK,Overweight,0.00213671,random_forest,probabilidade,30,0.00789774
+PCT_CARB,Overweight,0.00232555,random_forest,probabilidade,31,0.00732397
+DBD895,Overweight,0.00185211,random_forest,probabilidade,32,0.00726982
+PCT_SUGR,Overweight,0.0023147,random_forest,probabilidade,33,0.00720858
+DR1TPFAT,Overweight,0.00221083,random_forest,probabilidade,34,0.00701914
+DR1TTFAT,Overweight,0.00182564,random_forest,probabilidade,35,0.00690271
+SLEEP_HRS,Overweight,0.00208164,random_forest,probabilidade,36,0.00667947
+DR1TCARB,Overweight,0.00204902,random_forest,probabilidade,37,0.00661672
+DBD900,Overweight,0.00152121,random_forest,probabilidade,38,0.00658488
+DR1TMFAT,Overweight,0.00201417,random_forest,probabilidade,39,0.00657279
+DR1TPROT,Overweight,0.0020877,random_forest,probabilidade,40,0.00635524
+DR1TSUGR,Overweight,0.00210289,random_forest,probabilidade,41,0.00635021
+DR1TKCAL,Overweight,0.00216463,random_forest,probabilidade,42,0.00602964
+DBD910,Overweight,0.00192613,random_forest,probabilidade,43,0.00552989
+DBQ197,Overweight,0.00172479,random_forest,probabilidade,44,0.00552869
+ALQ130,Overweight,0.00162383,random_forest,probabilidade,45,0.00549346
+MCQ010,Overweight,0.00113386,random_forest,probabilidade,46,0.00414557
+SMQ020,Overweight,0.000828045,random_forest,probabilidade,47,0.00369189
+DBD905,Overweight,0.00115213,random_forest,probabilidade,48,0.00367848
+PAQ635,Overweight,0.000631735,random_forest,probabilidade,49,0.00273273
+PAQ620,Overweight,0.00072794,random_forest,probabilidade,50,0.00258083
+PAQ665,Overweight,0.000678465,random_forest,probabilidade,51,0.00240432
+MCQ300A,Overweight,0.000832655,random_forest,probabilidade,52,0.00222768
+HIQ011,Overweight,0.000836375,random_forest,probabilidade,53,0.00219266
+PAQ605,Overweight,0.00062007,random_forest,probabilidade,54,0.00183549
+DR1DRSTZ,Overweight,0.000284115,random_forest,probabilidade,55,0.00080941
+BPQ020,Obesity,0.0495924,random_forest,probabilidade,1,0.10923
+DBQ700,Obesity,0.0391196,random_forest,probabilidade,2,0.0832746
+RIDRETH1,Obesity,0.0292915,random_forest,probabilidade,3,0.0760241
+RIDAGEYR,Obesity,0.0247265,random_forest,probabilidade,4,0.0710515
+DIQ010,Obesity,0.0266833,random_forest,probabilidade,5,0.0538469
+RIAGENDR,Obesity,0.00980118,random_forest,probabilidade,6,0.0356174
+SMQ040,Obesity,0.0149673,random_forest,probabilidade,7,0.0354687
+MCQ300C,Obesity,0.0129528,random_forest,probabilidade,8,0.0280816
+DR1_320Z,Obesity,0.0112305,random_forest,probabilidade,9,0.0247661
+DPQ050,Obesity,0.0101795,random_forest,probabilidade,10,0.0208253
+BPQ080,Obesity,0.00452367,random_forest,probabilidade,11,0.0190165
+PAD680,Obesity,0.00868898,random_forest,probabilidade,12,0.0179006
+MIN_LEISURE_WK,Obesity,0.00685235,random_forest,probabilidade,13,0.0148577
+DR1TNUMF,Obesity,0.00607212,random_forest,probabilidade,14,0.0138239
+DR1TALCO,Obesity,0.00644184,random_forest,probabilidade,15,0.0131661
+PCT_FAT,Obesity,0.00556369,random_forest,probabilidade,16,0.0126118
+FIBER_DENSITY,Obesity,0.00470452,random_forest,probabilidade,17,0.0119163
+DR1TFIBE,Obesity,0.00498896,random_forest,probabilidade,18,0.0119041
+DMDEDUC2,Obesity,0.0041133,random_forest,probabilidade,19,0.0116283
+DR1TCHOL,Obesity,0.00416886,random_forest,probabilidade,20,0.0113845
+PHQ9_SCORE,Obesity,0.00462871,random_forest,probabilidade,21,0.0113367
+DR1TCAFF,Obesity,0.00302709,random_forest,probabilidade,22,0.0109409
+INDFMPIR,Obesity,0.00402151,random_forest,probabilidade,23,0.0109105
+DMDMARTL,Obesity,0.00259918,random_forest,probabilidade,24,0.0105155
+DR1TSODI,Obesity,0.00395343,random_forest,probabilidade,25,0.0102342
+DR1TSFAT,Obesity,0.00357115,random_forest,probabilidade,26,0.0101122
+PCT_PROT,Obesity,0.00279227,random_forest,probabilidade,27,0.00929753
+MIN_TRANS_WK,Obesity,0.00354484,random_forest,probabilidade,28,0.0085187
+PAQ650,Obesity,0.00358436,random_forest,probabilidade,29,0.00848197
+MIN_WORK_WK,Obesity,0.00274418,random_forest,probabilidade,30,0.00789774
+PCT_CARB,Obesity,0.00243056,random_forest,probabilidade,31,0.00732397
+DBD895,Obesity,0.00288251,random_forest,probabilidade,32,0.00726982
+PCT_SUGR,Obesity,0.00258053,random_forest,probabilidade,33,0.00720858
+DR1TPFAT,Obesity,0.00258544,random_forest,probabilidade,34,0.00701914
+DR1TTFAT,Obesity,0.00247983,random_forest,probabilidade,35,0.00690271
+SLEEP_HRS,Obesity,0.00230988,random_forest,probabilidade,36,0.00667947
+DR1TCARB,Obesity,0.00224033,random_forest,probabilidade,37,0.00661672
+DBD900,Obesity,0.00264205,random_forest,probabilidade,38,0.00658488
+DR1TMFAT,Obesity,0.00214958,random_forest,probabilidade,39,0.00657279
+DR1TPROT,Obesity,0.00218538,random_forest,probabilidade,40,0.00635524
+DR1TSUGR,Obesity,0.00207626,random_forest,probabilidade,41,0.00635021
+DR1TKCAL,Obesity,0.00192713,random_forest,probabilidade,42,0.00602964
+DBD910,Obesity,0.00142339,random_forest,probabilidade,43,0.00552989
+DBQ197,Obesity,0.00221129,random_forest,probabilidade,44,0.00552869
+ALQ130,Obesity,0.00172912,random_forest,probabilidade,45,0.00549346
+MCQ010,Obesity,0.00204954,random_forest,probabilidade,46,0.00414557
+SMQ020,Obesity,0.00149662,random_forest,probabilidade,47,0.00369189
+DBD905,Obesity,0.00145418,random_forest,probabilidade,48,0.00367848
+PAQ635,Obesity,0.00102901,random_forest,probabilidade,49,0.00273273
+PAQ620,Obesity,0.000937425,random_forest,probabilidade,50,0.00258083
+PAQ665,Obesity,0.000856985,random_forest,probabilidade,51,0.00240432
+MCQ300A,Obesity,0.000814465,random_forest,probabilidade,52,0.00222768
+HIQ011,Obesity,0.00071394,random_forest,probabilidade,53,0.00219266
+PAQ605,Obesity,0.00056455,random_forest,probabilidade,54,0.00183549
+DR1DRSTZ,Obesity,0.000297155,random_forest,probabilidade,55,0.00080941
+BPQ020,Normal_or_Under,0.052394,resnet,probabilidade,1,0.124146
+RIDRETH1,Normal_or_Under,0.0531679,resnet,probabilidade,2,0.119294
+RIDAGEYR,Normal_or_Under,0.0332755,resnet,probabilidade,3,0.111974
+DBQ700,Normal_or_Under,0.0387081,resnet,probabilidade,4,0.101641
+RIAGENDR,Normal_or_Under,0.0231411,resnet,probabilidade,5,0.0965567
+SMQ040,Normal_or_Under,0.0323702,resnet,probabilidade,6,0.072441
+BPQ080,Normal_or_Under,0.0288152,resnet,probabilidade,7,0.0692604
+DIQ010,Normal_or_Under,0.0200399,resnet,probabilidade,8,0.0628237
+DR1_320Z,Normal_or_Under,0.0242921,resnet,probabilidade,9,0.0552907
+MCQ300C,Normal_or_Under,0.0203463,resnet,probabilidade,10,0.053237
+DMDMARTL,Normal_or_Under,0.0156627,resnet,probabilidade,11,0.0439567
+DPQ050,Normal_or_Under,0.0168184,resnet,probabilidade,12,0.0428458
+PAD680,Normal_or_Under,0.0137682,resnet,probabilidade,13,0.0427563
+DR1TNUMF,Normal_or_Under,0.0172368,resnet,probabilidade,14,0.0402228
+PAQ650,Normal_or_Under,0.0121438,resnet,probabilidade,15,0.0385236
+ALQ130,Normal_or_Under,0.0140697,resnet,probabilidade,16,0.0361891
+DR1TSODI,Normal_or_Under,0.0069472,resnet,probabilidade,17,0.0351344
+SMQ020,Normal_or_Under,0.0120484,resnet,probabilidade,18,0.0331484
+PCT_FAT,Normal_or_Under,0.0124418,resnet,probabilidade,19,0.0309678
+PCT_CARB,Normal_or_Under,0.00917663,resnet,probabilidade,20,0.0307036
+INDFMPIR,Normal_or_Under,0.0105098,resnet,probabilidade,21,0.0298946
+DR1TCAFF,Normal_or_Under,0.0122373,resnet,probabilidade,22,0.0286534
+PHQ9_SCORE,Normal_or_Under,0.012037,resnet,probabilidade,23,0.028471
+DBQ197,Normal_or_Under,0.00927982,resnet,probabilidade,24,0.0278284
+DBD900,Normal_or_Under,0.0102247,resnet,probabilidade,25,0.0274885
+DR1TSUGR,Normal_or_Under,0.0106458,resnet,probabilidade,26,0.0268922
+DR1TSFAT,Normal_or_Under,0.00625709,resnet,probabilidade,27,0.0255877
+MCQ300A,Normal_or_Under,0.00739331,resnet,probabilidade,28,0.0236423
+PAQ620,Normal_or_Under,0.00626125,resnet,probabilidade,29,0.022489
+DR1TPROT,Normal_or_Under,0.00310074,resnet,probabilidade,30,0.0217178
+DR1TCHOL,Normal_or_Under,0.00784491,resnet,probabilidade,31,0.0211309
+FIBER_DENSITY,Normal_or_Under,0.00772227,resnet,probabilidade,32,0.0203651
+DR1TFIBE,Normal_or_Under,0.00634884,resnet,probabilidade,33,0.0203005
+PCT_SUGR,Normal_or_Under,0.00768759,resnet,probabilidade,34,0.0197792
+DMDEDUC2,Normal_or_Under,0.00829959,resnet,probabilidade,35,0.0197504
+PAQ605,Normal_or_Under,0.00826928,resnet,probabilidade,36,0.0196798
+DR1DRSTZ,Normal_or_Under,0.00646088,resnet,probabilidade,37,0.019057
+HIQ011,Normal_or_Under,0.00430573,resnet,probabilidade,38,0.0190415
+MCQ010,Normal_or_Under,0.00503325,resnet,probabilidade,39,0.0190173
+DBD895,Normal_or_Under,0.00666351,resnet,probabilidade,40,0.0181829
+PAQ665,Normal_or_Under,0.00680288,resnet,probabilidade,41,0.0181711
+DR1TKCAL,Normal_or_Under,0.00596161,resnet,probabilidade,42,0.0171613
+PCT_PROT,Normal_or_Under,0.00572539,resnet,probabilidade,43,0.0171384
+DR1TPFAT,Normal_or_Under,0.00349681,resnet,probabilidade,44,0.0167161
+DR1TALCO,Normal_or_Under,0.00619168,resnet,probabilidade,45,0.0160326
+PAQ635,Normal_or_Under,0.00688296,resnet,probabilidade,46,0.0159592
+SLEEP_HRS,Normal_or_Under,0.00559154,resnet,probabilidade,47,0.0155421
+MIN_WORK_WK,Normal_or_Under,0.00507517,resnet,probabilidade,48,0.0149022
+DR1TMFAT,Normal_or_Under,0.00376065,resnet,probabilidade,49,0.0127126
+DR1TTFAT,Normal_or_Under,0.00356892,resnet,probabilidade,50,0.0112145
+DR1TCARB,Normal_or_Under,0.00335503,resnet,probabilidade,51,0.0111426
+MIN_TRANS_WK,Normal_or_Under,0.00353852,resnet,probabilidade,52,0.0101263
+DBD905,Normal_or_Under,0.00352961,resnet,probabilidade,53,0.00915745
+DBD910,Normal_or_Under,0.00289375,resnet,probabilidade,54,0.00912431
+MIN_LEISURE_WK,Normal_or_Under,0.00308141,resnet,probabilidade,55,0.00889641
+BPQ020,Overweight,0.0117891,resnet,probabilidade,1,0.124146
+RIDRETH1,Overweight,0.0240831,resnet,probabilidade,2,0.119294
+RIDAGEYR,Overweight,0.0380505,resnet,probabilidade,3,0.111974
+DBQ700,Overweight,0.0148593,resnet,probabilidade,4,0.101641
+RIAGENDR,Overweight,0.0453951,resnet,probabilidade,5,0.0965567
+SMQ040,Overweight,0.0103529,resnet,probabilidade,6,0.072441
+BPQ080,Overweight,0.0242209,resnet,probabilidade,7,0.0692604
+DIQ010,Overweight,0.0118622,resnet,probabilidade,8,0.0628237
+DR1_320Z,Overweight,0.00611018,resnet,probabilidade,9,0.0552907
+MCQ300C,Overweight,0.00757663,resnet,probabilidade,10,0.053237
+DMDMARTL,Overweight,0.0138739,resnet,probabilidade,11,0.0439567
+DPQ050,Overweight,0.00647788,resnet,probabilidade,12,0.0428458
+PAD680,Overweight,0.00827728,resnet,probabilidade,13,0.0427563
+DR1TNUMF,Overweight,0.0051594,resnet,probabilidade,14,0.0402228
+PAQ650,Overweight,0.00767465,resnet,probabilidade,15,0.0385236
+ALQ130,Overweight,0.00757978,resnet,probabilidade,16,0.0361891
+DR1TSODI,Overweight,0.012814,resnet,probabilidade,17,0.0351344
+SMQ020,Overweight,0.00521439,resnet,probabilidade,18,0.0331484
+PCT_FAT,Overweight,0.00457255,resnet,probabilidade,19,0.0309678
+PCT_CARB,Overweight,0.00996062,resnet,probabilidade,20,0.0307036
+INDFMPIR,Overweight,0.00718154,resnet,probabilidade,21,0.0298946
+DR1TCAFF,Overweight,0.00478267,resnet,probabilidade,22,0.0286534
+PHQ9_SCORE,Overweight,0.00873333,resnet,probabilidade,23,0.028471
+DBQ197,Overweight,0.00854645,resnet,probabilidade,24,0.0278284
+DBD900,Overweight,0.00658869,resnet,probabilidade,25,0.0274885
+DR1TSUGR,Overweight,0.00622237,resnet,probabilidade,26,0.0268922
+DR1TSFAT,Overweight,0.007626,resnet,probabilidade,27,0.0255877
+MCQ300A,Overweight,0.00714362,resnet,probabilidade,28,0.0236423
+PAQ620,Overweight,0.00670986,resnet,probabilidade,29,0.022489
+DR1TPROT,Overweight,0.00842292,resnet,probabilidade,30,0.0217178
+DR1TCHOL,Overweight,0.00397643,resnet,probabilidade,31,0.0211309
+FIBER_DENSITY,Overweight,0.00492353,resnet,probabilidade,32,0.0203651
+DR1TFIBE,Overweight,0.00641555,resnet,probabilidade,33,0.0203005
+PCT_SUGR,Overweight,0.0040856,resnet,probabilidade,34,0.0197792
+DMDEDUC2,Overweight,0.00528378,resnet,probabilidade,35,0.0197504
+PAQ605,Overweight,0.0034414,resnet,probabilidade,36,0.0196798
+DR1DRSTZ,Overweight,0.00351227,resnet,probabilidade,37,0.019057
+HIQ011,Overweight,0.00797033,resnet,probabilidade,38,0.0190415
+MCQ010,Overweight,0.00464967,resnet,probabilidade,39,0.0190173
+DBD895,Overweight,0.00653573,resnet,probabilidade,40,0.0181829
+PAQ665,Overweight,0.00484372,resnet,probabilidade,41,0.0181711
+DR1TKCAL,Overweight,0.00506886,resnet,probabilidade,42,0.0171613
+PCT_PROT,Overweight,0.00420844,resnet,probabilidade,43,0.0171384
+DR1TPFAT,Overweight,0.00709107,resnet,probabilidade,44,0.0167161
+DR1TALCO,Overweight,0.0053334,resnet,probabilidade,45,0.0160326
+PAQ635,Overweight,0.00373598,resnet,probabilidade,46,0.0159592
+SLEEP_HRS,Overweight,0.00489455,resnet,probabilidade,47,0.0155421
+MIN_WORK_WK,Overweight,0.00407876,resnet,probabilidade,48,0.0149022
+DR1TMFAT,Overweight,0.00409659,resnet,probabilidade,49,0.0127126
+DR1TTFAT,Overweight,0.00390883,resnet,probabilidade,50,0.0112145
+DR1TCARB,Overweight,0.00428965,resnet,probabilidade,51,0.0111426
+MIN_TRANS_WK,Overweight,0.00236635,resnet,probabilidade,52,0.0101263
+DBD905,Overweight,0.00278254,resnet,probabilidade,53,0.00915745
+DBD910,Overweight,0.00313299,resnet,probabilidade,54,0.00912431
+MIN_LEISURE_WK,Overweight,0.00245685,resnet,probabilidade,55,0.00889641
+BPQ020,Obesity,0.0599625,resnet,probabilidade,1,0.124146
+RIDRETH1,Obesity,0.0420435,resnet,probabilidade,2,0.119294
+RIDAGEYR,Obesity,0.0406478,resnet,probabilidade,3,0.111974
+DBQ700,Obesity,0.0480739,resnet,probabilidade,4,0.101641
+RIAGENDR,Obesity,0.0280205,resnet,probabilidade,5,0.0965567
+SMQ040,Obesity,0.0297179,resnet,probabilidade,6,0.072441
+BPQ080,Obesity,0.0162243,resnet,probabilidade,7,0.0692604
+DIQ010,Obesity,0.0309215,resnet,probabilidade,8,0.0628237
+DR1_320Z,Obesity,0.0248884,resnet,probabilidade,9,0.0552907
+MCQ300C,Obesity,0.0253141,resnet,probabilidade,10,0.053237
+DMDMARTL,Obesity,0.0144201,resnet,probabilidade,11,0.0439567
+DPQ050,Obesity,0.0195496,resnet,probabilidade,12,0.0428458
+PAD680,Obesity,0.0207108,resnet,probabilidade,13,0.0427563
+DR1TNUMF,Obesity,0.0178266,resnet,probabilidade,14,0.0402228
+PAQ650,Obesity,0.0187051,resnet,probabilidade,15,0.0385236
+ALQ130,Obesity,0.0145397,resnet,probabilidade,16,0.0361891
+DR1TSODI,Obesity,0.0153732,resnet,probabilidade,17,0.0351344
+SMQ020,Obesity,0.0158856,resnet,probabilidade,18,0.0331484
+PCT_FAT,Obesity,0.0139535,resnet,probabilidade,19,0.0309678
+PCT_CARB,Obesity,0.0115664,resnet,probabilidade,20,0.0307036
+INDFMPIR,Obesity,0.0122033,resnet,probabilidade,21,0.0298946
+DR1TCAFF,Obesity,0.0116334,resnet,probabilidade,22,0.0286534
+PHQ9_SCORE,Obesity,0.00770062,resnet,probabilidade,23,0.028471
+DBQ197,Obesity,0.0100022,resnet,probabilidade,24,0.0278284
+DBD900,Obesity,0.0106751,resnet,probabilidade,25,0.0274885
+DR1TSUGR,Obesity,0.0100241,resnet,probabilidade,26,0.0268922
+DR1TSFAT,Obesity,0.0117046,resnet,probabilidade,27,0.0255877
+MCQ300A,Obesity,0.00910536,resnet,probabilidade,28,0.0236423
+PAQ620,Obesity,0.00951791,resnet,probabilidade,29,0.022489
+DR1TPROT,Obesity,0.0101941,resnet,probabilidade,30,0.0217178
+DR1TCHOL,Obesity,0.00930956,resnet,probabilidade,31,0.0211309
+FIBER_DENSITY,Obesity,0.0077193,resnet,probabilidade,32,0.0203651
+DR1TFIBE,Obesity,0.0075361,resnet,probabilidade,33,0.0203005
+PCT_SUGR,Obesity,0.00800601,resnet,probabilidade,34,0.0197792
+DMDEDUC2,Obesity,0.006167,resnet,probabilidade,35,0.0197504
+PAQ605,Obesity,0.00796908,resnet,probabilidade,36,0.0196798
+DR1DRSTZ,Obesity,0.00908384,resnet,probabilidade,37,0.019057
+HIQ011,Obesity,0.00676543,resnet,probabilidade,38,0.0190415
+MCQ010,Obesity,0.00933442,resnet,probabilidade,39,0.0190173
+DBD895,Obesity,0.00498365,resnet,probabilidade,40,0.0181829
+PAQ665,Obesity,0.0065245,resnet,probabilidade,41,0.0181711
+DR1TKCAL,Obesity,0.00613082,resnet,probabilidade,42,0.0171613
+PCT_PROT,Obesity,0.0072046,resnet,probabilidade,43,0.0171384
+DR1TPFAT,Obesity,0.00612827,resnet,probabilidade,44,0.0167161
+DR1TALCO,Obesity,0.00450754,resnet,probabilidade,45,0.0160326
+PAQ635,Obesity,0.00534027,resnet,probabilidade,46,0.0159592
+SLEEP_HRS,Obesity,0.005056,resnet,probabilidade,47,0.0155421
+MIN_WORK_WK,Obesity,0.00574829,resnet,probabilidade,48,0.0149022
+DR1TMFAT,Obesity,0.0048554,resnet,probabilidade,49,0.0127126
+DR1TTFAT,Obesity,0.00373672,resnet,probabilidade,50,0.0112145
+DR1TCARB,Obesity,0.00349796,resnet,probabilidade,51,0.0111426
+MIN_TRANS_WK,Obesity,0.0042214,resnet,probabilidade,52,0.0101263
+DBD905,Obesity,0.0028453,resnet,probabilidade,53,0.00915745
+DBD910,Obesity,0.00309757,resnet,probabilidade,54,0.00912431
+MIN_LEISURE_WK,Obesity,0.00335815,resnet,probabilidade,55,0.00889641
+RIDRETH1,Normal_or_Under,0.143275,svm,classe prevista (one-hot),1,0.319775
+BPQ020,Normal_or_Under,0.0862325,svm,classe prevista (one-hot),2,0.261905
+RIAGENDR,Normal_or_Under,0.045825,svm,classe prevista (one-hot),3,0.2352
+DBQ700,Normal_or_Under,0.0539275,svm,classe prevista (one-hot),4,0.216005
+RIDAGEYR,Normal_or_Under,0.03063,svm,classe prevista (one-hot),5,0.183515
+SMQ040,Normal_or_Under,0.0792125,svm,classe prevista (one-hot),6,0.177945
+BPQ080,Normal_or_Under,0.0621775,svm,classe prevista (one-hot),7,0.154265
+MCQ300C,Normal_or_Under,0.0396925,svm,classe prevista (one-hot),8,0.13343
+DIQ010,Normal_or_Under,0.0248375,svm,classe prevista (one-hot),9,0.118995
+DR1_320Z,Normal_or_Under,0.04314,svm,classe prevista (one-hot),10,0.108995
+PAD680,Normal_or_Under,0.02911,svm,classe prevista (one-hot),11,0.10528
+PAQ650,Normal_or_Under,0.02775,svm,classe prevista (one-hot),12,0.10482
+DMDMARTL,Normal_or_Under,0.0408025,svm,classe prevista (one-hot),13,0.100535
+PCT_FAT,Normal_or_Under,0.029835,svm,classe prevista (one-hot),14,0.09931
+DR1TSUGR,Normal_or_Under,0.024865,svm,classe prevista (one-hot),15,0.09531
+PCT_PROT,Normal_or_Under,0.0169175,svm,classe prevista (one-hot),16,0.094465
+DR1TPROT,Normal_or_Under,0.010545,svm,classe prevista (one-hot),17,0.092735
+DR1TNUMF,Normal_or_Under,0.0297525,svm,classe prevista (one-hot),18,0.09012
+DPQ050,Normal_or_Under,0.01918,svm,classe prevista (one-hot),19,0.08731
+PCT_CARB,Normal_or_Under,0.0210475,svm,classe prevista (one-hot),20,0.081475
+DR1TTFAT,Normal_or_Under,0.018505,svm,classe prevista (one-hot),21,0.079415
+ALQ130,Normal_or_Under,0.0258775,svm,classe prevista (one-hot),22,0.078775
+DR1TCARB,Normal_or_Under,0.021885,svm,classe prevista (one-hot),23,0.074495
+DR1TKCAL,Normal_or_Under,0.013085,svm,classe prevista (one-hot),24,0.071025
+PHQ9_SCORE,Normal_or_Under,0.0202775,svm,classe prevista (one-hot),25,0.06807
+PCT_SUGR,Normal_or_Under,0.008905,svm,classe prevista (one-hot),26,0.05466
+DR1TSODI,Normal_or_Under,0.0059625,svm,classe prevista (one-hot),27,0.054365
+DBQ197,Normal_or_Under,0.01135,svm,classe prevista (one-hot),28,0.05304
+DR1TFIBE,Normal_or_Under,0.01558,svm,classe prevista (one-hot),29,0.05288
+DR1TCAFF,Normal_or_Under,0.020055,svm,classe prevista (one-hot),30,0.05052
+SMQ020,Normal_or_Under,0.01755,svm,classe prevista (one-hot),31,0.04455
+PAQ605,Normal_or_Under,0.0155725,svm,classe prevista (one-hot),32,0.042205
+DBD900,Normal_or_Under,0.0160225,svm,classe prevista (one-hot),33,0.04041
+PAQ620,Normal_or_Under,0.0075275,svm,classe prevista (one-hot),34,0.03995
+HIQ011,Normal_or_Under,0.01028,svm,classe prevista (one-hot),35,0.039365
+DMDEDUC2,Normal_or_Under,0.01631,svm,classe prevista (one-hot),36,0.039145
+PAQ635,Normal_or_Under,0.0175075,svm,classe prevista (one-hot),37,0.038355
+INDFMPIR,Normal_or_Under,0.0110125,svm,classe prevista (one-hot),38,0.03731
+SLEEP_HRS,Normal_or_Under,0.014805,svm,classe prevista (one-hot),39,0.037015
+DR1TCHOL,Normal_or_Under,0.0098375,svm,classe prevista (one-hot),40,0.035215
+MCQ010,Normal_or_Under,0.0074575,svm,classe prevista (one-hot),41,0.03157
+DR1TSFAT,Normal_or_Under,0.0111375,svm,classe prevista (one-hot),42,0.028225
+FIBER_DENSITY,Normal_or_Under,0.0066975,svm,classe prevista (one-hot),43,0.028155
+DR1TPFAT,Normal_or_Under,0.0068725,svm,classe prevista (one-hot),44,0.02798
+DR1TMFAT,Normal_or_Under,0.0058975,svm,classe prevista (one-hot),45,0.02612
+MCQ300A,Normal_or_Under,0.00664,svm,classe prevista (one-hot),46,0.025525
+MIN_WORK_WK,Normal_or_Under,0.005905,svm,classe prevista (one-hot),47,0.02535
+DBD895,Normal_or_Under,0.00576,svm,classe prevista (one-hot),48,0.02489
+MIN_TRANS_WK,Normal_or_Under,0.005375,svm,classe prevista (one-hot),49,0.023235
+PAQ665,Normal_or_Under,0.0060375,svm,classe prevista (one-hot),50,0.02188
+MIN_LEISURE_WK,Normal_or_Under,0.0074,svm,classe prevista (one-hot),51,0.02167
+DBD910,Normal_or_Under,0.0050475,svm,classe prevista (one-hot),52,0.018625
+DBD905,Normal_or_Under,0.006055,svm,classe prevista (one-hot),53,0.017875
+DR1TALCO,Normal_or_Under,0.004585,svm,classe prevista (one-hot),54,0.016485
+DR1DRSTZ,Normal_or_Under,0.002505,svm,classe prevista (one-hot),55,0.01247
+RIDRETH1,Overweight,0.079485,svm,classe prevista (one-hot),1,0.319775
+BPQ020,Overweight,0.05161,svm,classe prevista (one-hot),2,0.261905
+RIAGENDR,Overweight,0.116672,svm,classe prevista (one-hot),3,0.2352
+DBQ700,Overweight,0.057325,svm,classe prevista (one-hot),4,0.216005
+RIDAGEYR,Overweight,0.0900625,svm,classe prevista (one-hot),5,0.183515
+SMQ040,Overweight,0.03362,svm,classe prevista (one-hot),6,0.177945
+BPQ080,Overweight,0.0606675,svm,classe prevista (one-hot),7,0.154265
+MCQ300C,Overweight,0.0307875,svm,classe prevista (one-hot),8,0.13343
+DIQ010,Overweight,0.036,svm,classe prevista (one-hot),9,0.118995
+DR1_320Z,Overweight,0.0208175,svm,classe prevista (one-hot),10,0.108995
+PAD680,Overweight,0.0274875,svm,classe prevista (one-hot),11,0.10528
+PAQ650,Overweight,0.026155,svm,classe prevista (one-hot),12,0.10482
+DMDMARTL,Overweight,0.03519,svm,classe prevista (one-hot),13,0.100535
+PCT_FAT,Overweight,0.0230575,svm,classe prevista (one-hot),14,0.09931
+DR1TSUGR,Overweight,0.0469225,svm,classe prevista (one-hot),15,0.09531
+PCT_PROT,Overweight,0.031315,svm,classe prevista (one-hot),16,0.094465
+DR1TPROT,Overweight,0.04306,svm,classe prevista (one-hot),17,0.092735
+DR1TNUMF,Overweight,0.0196375,svm,classe prevista (one-hot),18,0.09012
+DPQ050,Overweight,0.026495,svm,classe prevista (one-hot),19,0.08731
+PCT_CARB,Overweight,0.021695,svm,classe prevista (one-hot),20,0.081475
+DR1TTFAT,Overweight,0.023365,svm,classe prevista (one-hot),21,0.079415
+ALQ130,Overweight,0.02055,svm,classe prevista (one-hot),22,0.078775
+DR1TCARB,Overweight,0.03604,svm,classe prevista (one-hot),23,0.074495
+DR1TKCAL,Overweight,0.02345,svm,classe prevista (one-hot),24,0.071025
+PHQ9_SCORE,Overweight,0.0229775,svm,classe prevista (one-hot),25,0.06807
+PCT_SUGR,Overweight,0.0254575,svm,classe prevista (one-hot),26,0.05466
+DR1TSODI,Overweight,0.02457,svm,classe prevista (one-hot),27,0.054365
+DBQ197,Overweight,0.02078,svm,classe prevista (one-hot),28,0.05304
+DR1TFIBE,Overweight,0.013505,svm,classe prevista (one-hot),29,0.05288
+DR1TCAFF,Overweight,0.0126575,svm,classe prevista (one-hot),30,0.05052
+SMQ020,Overweight,0.00996,svm,classe prevista (one-hot),31,0.04455
+PAQ605,Overweight,0.0090725,svm,classe prevista (one-hot),32,0.042205
+DBD900,Overweight,0.0123025,svm,classe prevista (one-hot),33,0.04041
+PAQ620,Overweight,0.0149125,svm,classe prevista (one-hot),34,0.03995
+HIQ011,Overweight,0.017835,svm,classe prevista (one-hot),35,0.039365
+DMDEDUC2,Overweight,0.0121675,svm,classe prevista (one-hot),36,0.039145
+PAQ635,Overweight,0.0117675,svm,classe prevista (one-hot),37,0.038355
+INDFMPIR,Overweight,0.01382,svm,classe prevista (one-hot),38,0.03731
+SLEEP_HRS,Overweight,0.009705,svm,classe prevista (one-hot),39,0.037015
+DR1TCHOL,Overweight,0.0101125,svm,classe prevista (one-hot),40,0.035215
+MCQ010,Overweight,0.0088025,svm,classe prevista (one-hot),41,0.03157
+DR1TSFAT,Overweight,0.01042,svm,classe prevista (one-hot),42,0.028225
+FIBER_DENSITY,Overweight,0.0102725,svm,classe prevista (one-hot),43,0.028155
+DR1TPFAT,Overweight,0.009355,svm,classe prevista (one-hot),44,0.02798
+DR1TMFAT,Overweight,0.00842,svm,classe prevista (one-hot),45,0.02612
+MCQ300A,Overweight,0.0105975,svm,classe prevista (one-hot),46,0.025525
+MIN_WORK_WK,Overweight,0.0103425,svm,classe prevista (one-hot),47,0.02535
+DBD895,Overweight,0.010065,svm,classe prevista (one-hot),48,0.02489
+MIN_TRANS_WK,Overweight,0.0073425,svm,classe prevista (one-hot),49,0.023235
+PAQ665,Overweight,0.007905,svm,classe prevista (one-hot),50,0.02188
+MIN_LEISURE_WK,Overweight,0.006485,svm,classe prevista (one-hot),51,0.02167
+DBD910,Overweight,0.00558,svm,classe prevista (one-hot),52,0.018625
+DBD905,Overweight,0.0060675,svm,classe prevista (one-hot),53,0.017875
+DR1TALCO,Overweight,0.0055225,svm,classe prevista (one-hot),54,0.016485
+DR1DRSTZ,Overweight,0.0050825,svm,classe prevista (one-hot),55,0.01247
+RIDRETH1,Obesity,0.097015,svm,classe prevista (one-hot),1,0.319775
+BPQ020,Obesity,0.124062,svm,classe prevista (one-hot),2,0.261905
+RIAGENDR,Obesity,0.0727025,svm,classe prevista (one-hot),3,0.2352
+DBQ700,Obesity,0.104752,svm,classe prevista (one-hot),4,0.216005
+RIDAGEYR,Obesity,0.0628225,svm,classe prevista (one-hot),5,0.183515
+SMQ040,Obesity,0.0651125,svm,classe prevista (one-hot),6,0.177945
+BPQ080,Obesity,0.03142,svm,classe prevista (one-hot),7,0.154265
+MCQ300C,Obesity,0.06295,svm,classe prevista (one-hot),8,0.13343
+DIQ010,Obesity,0.0581575,svm,classe prevista (one-hot),9,0.118995
+DR1_320Z,Obesity,0.0450375,svm,classe prevista (one-hot),10,0.108995
+PAD680,Obesity,0.0486825,svm,classe prevista (one-hot),11,0.10528
+PAQ650,Obesity,0.050915,svm,classe prevista (one-hot),12,0.10482
+DMDMARTL,Obesity,0.0245425,svm,classe prevista (one-hot),13,0.100535
+PCT_FAT,Obesity,0.0464175,svm,classe prevista (one-hot),14,0.09931
+DR1TSUGR,Obesity,0.0235225,svm,classe prevista (one-hot),15,0.09531
+PCT_PROT,Obesity,0.0462325,svm,classe prevista (one-hot),16,0.094465
+DR1TPROT,Obesity,0.03913,svm,classe prevista (one-hot),17,0.092735
+DR1TNUMF,Obesity,0.04073,svm,classe prevista (one-hot),18,0.09012
+DPQ050,Obesity,0.041635,svm,classe prevista (one-hot),19,0.08731
+PCT_CARB,Obesity,0.0387325,svm,classe prevista (one-hot),20,0.081475
+DR1TTFAT,Obesity,0.037545,svm,classe prevista (one-hot),21,0.079415
+ALQ130,Obesity,0.0323475,svm,classe prevista (one-hot),22,0.078775
+DR1TCARB,Obesity,0.01657,svm,classe prevista (one-hot),23,0.074495
+DR1TKCAL,Obesity,0.03449,svm,classe prevista (one-hot),24,0.071025
+PHQ9_SCORE,Obesity,0.024815,svm,classe prevista (one-hot),25,0.06807
+PCT_SUGR,Obesity,0.0202975,svm,classe prevista (one-hot),26,0.05466
+DR1TSODI,Obesity,0.0238325,svm,classe prevista (one-hot),27,0.054365
+DBQ197,Obesity,0.02091,svm,classe prevista (one-hot),28,0.05304
+DR1TFIBE,Obesity,0.023795,svm,classe prevista (one-hot),29,0.05288
+DR1TCAFF,Obesity,0.0178075,svm,classe prevista (one-hot),30,0.05052
+SMQ020,Obesity,0.01704,svm,classe prevista (one-hot),31,0.04455
+PAQ605,Obesity,0.01756,svm,classe prevista (one-hot),32,0.042205
+DBD900,Obesity,0.012085,svm,classe prevista (one-hot),33,0.04041
+PAQ620,Obesity,0.01751,svm,classe prevista (one-hot),34,0.03995
+HIQ011,Obesity,0.01125,svm,classe prevista (one-hot),35,0.039365
+DMDEDUC2,Obesity,0.0106675,svm,classe prevista (one-hot),36,0.039145
+PAQ635,Obesity,0.00908,svm,classe prevista (one-hot),37,0.038355
+INDFMPIR,Obesity,0.0124775,svm,classe prevista (one-hot),38,0.03731
+SLEEP_HRS,Obesity,0.012505,svm,classe prevista (one-hot),39,0.037015
+DR1TCHOL,Obesity,0.015265,svm,classe prevista (one-hot),40,0.035215
+MCQ010,Obesity,0.01531,svm,classe prevista (one-hot),41,0.03157
+DR1TSFAT,Obesity,0.0066675,svm,classe prevista (one-hot),42,0.028225
+FIBER_DENSITY,Obesity,0.011185,svm,classe prevista (one-hot),43,0.028155
+DR1TPFAT,Obesity,0.0117525,svm,classe prevista (one-hot),44,0.02798
+DR1TMFAT,Obesity,0.0118025,svm,classe prevista (one-hot),45,0.02612
+MCQ300A,Obesity,0.0082875,svm,classe prevista (one-hot),46,0.025525
+MIN_WORK_WK,Obesity,0.0091025,svm,classe prevista (one-hot),47,0.02535
+DBD895,Obesity,0.009065,svm,classe prevista (one-hot),48,0.02489
+MIN_TRANS_WK,Obesity,0.0105175,svm,classe prevista (one-hot),49,0.023235
+PAQ665,Obesity,0.0079375,svm,classe prevista (one-hot),50,0.02188
+MIN_LEISURE_WK,Obesity,0.007785,svm,classe prevista (one-hot),51,0.02167
+DBD910,Obesity,0.0079975,svm,classe prevista (one-hot),52,0.018625
+DBD905,Obesity,0.0057525,svm,classe prevista (one-hot),53,0.017875
+DR1TALCO,Obesity,0.0063775,svm,classe prevista (one-hot),54,0.016485
+DR1DRSTZ,Obesity,0.0048825,svm,classe prevista (one-hot),55,0.01247
