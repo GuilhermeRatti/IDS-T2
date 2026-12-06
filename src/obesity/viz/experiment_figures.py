@@ -23,7 +23,10 @@ from obesity.viz import style as st
 
 # Acima disto, o boxplot por configuração fica com rótulos girados e ganha um boxplot por hiperparâmetro
 MANY_CONFIGS = 20
-CLASS3_SHORT = {"Normal_or_Under": "Normal/abaixo", "Overweight": "Sobrepeso", "Obesity": "Obesidade"}
+CLASS_SHORT = {  # rótulos curtos das classes nos eixos das matrizes de confusão
+    "Normal_or_Under": "Normal/abaixo", "Overweight": "Sobrepeso", "Obesity": "Obesidade",
+    "Insufficient_Weight": "Abaixo", "Normal_Weight": "Normal", "Obesity_I": "Ob. I", "Obesity_II": "Ob. II", "Obesity_III": "Ob. III",
+}
 FACTOR_LABELS = {
     "optimizer": "otimizador", "init": "inicialização", "warmup_epochs": "épocas de warmup", "scheduler": "scheduler",
 }
@@ -122,6 +125,44 @@ def save_shap_figures(importance: pd.DataFrame, labels: dict[str, str], director
     return paths
 
 
+def save_shap_direction_figures(shap_directory: Path, X: pd.DataFrame, seqn, labels: dict[str, str], directory: Path,
+                                top: int = 20, book: dict | None = None) -> list[Path]:
+    """`shap_imc_<modelo>.png` de cada modelo com SHAP gravado (lê os valores; não recalcula nada) e, com o codebook
+    (`book`), `shap_cat_<modelo>.png`: o SHAP por categoria das variáveis que ficam cinza no gráfico principal.
+
+    `X`/`seqn`: variáveis originais e SEQN do dataset, para colorir cada pessoa pelo valor da variável.
+    """
+    from obesity.evaluation import explain
+
+    colors = explain.color_values(X).set_axis(pd.Index(seqn, name="SEQN")).rename_axis(columns="feature")
+    colors = colors.stack(future_stack=True).rename("color").reset_index()
+
+    paths = []
+    present = [p.stem for p in sorted(shap_directory.glob("*.parquet"))]
+    for model in [m for m in MODELS if m in present] + [m for m in present if m not in MODELS]:
+        long, meta = explain.load_values(shap_directory, model)
+        values = explain.imc_direction(long, meta["classes"]).merge(colors, on=["SEQN", "feature"], how="left")
+        paths += _save_both_themes(
+            lambda values=values, model=model: plots.shap_imc_direction(
+                values, labels, top=top, title=MODEL_LABELS.get(model, model)
+            ),
+            f"shap_imc_{model}",
+            directory,
+        )
+        if book is None:
+            continue
+        panels = explain.category_panels(values, X, seqn, book, explain.top_features(values, top))
+        if panels:
+            paths += _save_both_themes(
+                lambda panels=panels, model=model: plots.shap_by_category(
+                    panels, labels, title=f"{MODEL_LABELS.get(model, model)} · SHAP por categoria"
+                ),
+                f"shap_cat_{model}",
+                directory,
+            )
+    return paths
+
+
 def save_test_figures(tables: dict[str, pd.DataFrame], classes: list[str], directory: Path,
                       metric: str = PRIMARY_METRIC) -> list[Path]:
     """Figuras do teste a partir das tabelas de `analysis.test_tables` (nada é recalculado nem retreinado)."""
@@ -134,7 +175,7 @@ def save_test_figures(tables: dict[str, pd.DataFrame], classes: list[str], direc
         MODEL_LABELS.get(m, m): confusion[confusion["model"] == m].pivot(index="y_true", columns="y_pred", values="n").to_numpy()
         for m in order
     }
-    short = [CLASS3_SHORT.get(c, c) for c in classes]
+    short = [CLASS_SHORT.get(c, c) for c in classes]
     results = tables["test_results"].assign(label=lambda t: t["model"].map(lambda m: MODEL_LABELS.get(m, m)))
     paths = _save_both_themes(lambda: plots.confusion_matrices(matrices, short), "test_confusion", directory)
     paths += _save_both_themes(

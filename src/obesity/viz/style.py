@@ -87,7 +87,7 @@ SURFACE = INK = INK_2 = GRID = AXIS = BLUE = RED = GRAY_CLASS = ""
 RAMP5: tuple[str, ...] = ()
 CLASS6_COLORS: dict[str, str] = {}
 CLASS3_COLORS: dict[str, str] = {}
-SEQ_CMAP = DIV_CMAP = None
+SEQ_CMAP = DIV_CMAP = VALUE_CMAP = None
 CELL_TEXT_WEAK = CELL_TEXT_STRONG = ""
 CELL_STRONG_FROM = 0.0
 
@@ -105,6 +105,9 @@ def _activate(theme: Theme) -> None:
     g["CLASS3_COLORS"] = dict(zip(targets.LABELS_3, [r[0], r[2], r[4]]))
     g["SEQ_CMAP"] = LinearSegmentedColormap.from_list(f"seq_blue_{theme.name}", list(theme.seq_colors))
     g["DIV_CMAP"] = LinearSegmentedColormap.from_list(f"div_blue_red_{theme.name}", [theme.blue, theme.div_mid, theme.red])
+    # Valor baixo -> alto (frio -> quente) SEM meio claro: o meio da escala (valores medianos) precisa continuar visível
+    # sobre a superfície dos dois temas. Só interpola o azul e o vermelho do tema (nenhuma cor nova).
+    g["VALUE_CMAP"] = LinearSegmentedColormap.from_list(f"value_blue_red_{theme.name}", [theme.blue, theme.red])
     plt.rcParams.update(
         {
             "figure.facecolor": theme.surface,

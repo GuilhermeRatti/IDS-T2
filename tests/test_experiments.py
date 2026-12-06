@@ -180,3 +180,93 @@ def test_shap_explains_final_pipeline_in_original_columns(data, tmp_path):
     assert {p.name for p in (tmp_path / "shap").iterdir()} == {"knn.parquet", "knn.json"}
     paths = save_shap_figures(table, {c: c for c in COLUMNS}, tmp_path / "fig")
     assert [p.name for p in paths] == ["shap_knn.png"] * 2  # dois temas
+
+
+def test_shap_imc_direction_weights_classes_by_order():
+    from obesity.evaluation import explain
+
+    classes = ["Normal_or_Under", "Overweight", "Obesity"]
+    long = pd.DataFrame({"SEQN": [1] * 6, "feature": ["A"] * 3 + ["B"] * 3, "class": classes * 2,
+                         "shap": [0.3, -0.1, -0.2, -0.2, 0.0, 0.2]})
+    out = explain.imc_direction(long, classes).set_index("feature")["shap_imc"]
+    assert out["A"] == pytest.approx(0 * 0.3 + 1 * -0.1 + 2 * -0.2)  # empurra para IMC menor
+    assert out["B"] == pytest.approx(2 * 0.2)  # empurra para obesidade
+
+
+def test_shap_imc_plot_builds():
+    from obesity.viz import plots
+
+    values = pd.DataFrame({"feature": ["A"] * 50 + ["B"] * 50, "shap_imc": np.r_[np.linspace(-1, 1, 50), np.linspace(-0.1, 0.1, 50)],
+                           "color": np.r_[np.linspace(0, 1, 50), [np.nan] * 50]})
+    fig = plots.shap_imc_direction(values, {"A": "variável A"}, top=2)
+    assert [t.get_text().split("  ·")[0] for t in fig.axes[0].get_yticklabels()] == ["A", "B"]  # maior |SHAP| em cima
+
+
+def test_color_values_put_yes_and_more_on_the_warm_side():
+    from obesity.evaluation import explain
+
+    X = pd.DataFrame({
+        "BPQ020": [1.0, 2.0, np.nan],  # binária do CDC: 1 = Sim
+        "DBQ700": [1.0, 5.0, 3.0],  # 1 = dieta excelente
+        "RIDRETH1": [1.0, 3.0, 5.0],  # sem ordem
+        "RIDAGEYR": [20.0, 80.0, 50.0],
+    })
+    c = explain.color_values(X)
+    assert c["BPQ020"].tolist()[:2] == [1.0, 0.0] and np.isnan(c["BPQ020"].iloc[2])
+    assert c["DBQ700"].iloc[0] > c["DBQ700"].iloc[1]  # dieta excelente = "alto" (mais saudável)
+    assert c["RIDRETH1"].isna().all()
+    assert c["RIDAGEYR"].iloc[1] == 1.0 and c["RIDAGEYR"].iloc[0] == 0.0
+
+
+
+def test_target_tasks_keep_the_split_and_drop_other_classes(monkeypatch):
+    from obesity.data import targets
+    from obesity.data.dataset import Dataset
+
+    rng = np.random.default_rng()
+    n = 600
+    bmi = rng.uniform(16, 45, n)
+    frame = pd.DataFrame({"BMXBMI": bmi, "RIDAGEYR": rng.uniform(20, 80, n)})
+    frame = targets.add_targets(frame)
+    seqn = pd.Series(np.arange(1, n + 1))
+    ds = Dataset(X=frame[["RIDAGEYR"]], y6=frame[targets.TARGET_6], y3=frame[targets.TARGET_3], X_ceiling=frame[["BMXBMI"]],
+                 meta=pd.DataFrame({"SEQN": seqn, "CYCLE": "x", "BMXBMI": bmi}))
+    raw = splitting.make_split(seqn)
+    monkeypatch.setattr(experiments, "load_dataset", lambda feature_set: ds)
+    monkeypatch.setattr(splitting, "load_split", lambda: raw)
+
+    full = experiments.load_experiment_data(task="6")
+    ext = experiments.load_experiment_data(task="6_extremes")
+    assert ext.classes == ["Insufficient_Weight", "Obesity_III"] and set(ext.y) == {0, 1}
+    assert len(ext.y) == frame[targets.TARGET_6].isin(ext.classes).sum()
+    # mesma divisão: cada pessoa mantém a partição e o fold que tinha na tarefa completa
+    merged = ext.split.merge(full.split, on="SEQN", suffixes=("_ext", "_full"))
+    assert (merged["partition_ext"] == merged["partition_full"]).all()
+    assert merged["fold_ext"].fillna(-1).eq(merged["fold_full"].fillna(-1)).all()
+    assert (ext.split["SEQN"].to_numpy() == ext.seqn).all()
+    assert experiments.battery_name("full", "6_extremes") == "full__6_extremes" and experiments.battery_name("full", "3") == "full"
+
+
+def test_cv_refuses_results_from_another_task(data, tmp_path):
+    _run(data, tmp_path)
+    other = experiments.ExperimentData(**{**data.__dict__, "task": "6"})
+    with pytest.raises(RuntimeError, match="tarefa"):
+        _run(other, tmp_path)
+
+
+def test_category_panels_cover_nominal_and_missing():
+    from obesity.evaluation import explain
+
+    seqn = np.arange(1, 9)
+    X = pd.DataFrame({"RIDRETH1": [1, 3, 3, 4, 1, 3, 4, 4.0], "ALQ130": [1, np.nan, 2, np.nan, 3, np.nan, 1, 2.0],
+                      "RIDAGEYR": np.linspace(20, 80, 8)})
+    values = pd.DataFrame({"SEQN": np.repeat(seqn, 3), "feature": ["RIDRETH1", "ALQ130", "RIDAGEYR"] * 8,
+                           "shap_imc": np.linspace(-1, 1, 24)})
+    book = {"RIDRETH1": {"values": [{"code": "1", "description": "Mexican American"}, {"code": "3", "description": "White"},
+                                    {"code": "4", "description": "Black"}]}}
+    panels = explain.category_panels(values, X, seqn, book, ["RIDRETH1", "ALQ130", "RIDAGEYR"])
+    names = [p[0] for p in panels]
+    assert names == ["RIDRETH1", "ALQ130"]  # idade: ordenada e sem ausentes -> não precisa de painel
+    assert panels[0][2] == ["Mexican American", "White", "Black"]
+    assert panels[1][2] == [explain.PRESENT_LABEL, explain.MISSING_LABEL]
+    assert (panels[1][1]["category"] == explain.MISSING_LABEL).sum() == 3

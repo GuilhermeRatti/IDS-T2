@@ -368,17 +368,19 @@ def confusion_matrices(matrices: dict[str, np.ndarray], class_labels: list[str],
     `matrices`: rótulo do modelo -> matriz k×k de contagens (linhas = classe real, colunas = prevista).
     """
     n = len(matrices)
-    ncols = min(ncols, n)
-    nrows = math.ceil(n / ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(2.55 * ncols + 0.4, 2.55 * nrows + 0.3), squeeze=False)
     k = len(class_labels)
+    ncols = min(ncols if k <= 4 else 3, n)  # com 6 classes, painéis maiores e menos por linha
+    nrows = math.ceil(n / ncols)
+    side = 2.55 if k <= 3 else 0.62 * k + 0.6
+    cell_font = 8 if k <= 4 else 6.8
+    fig, axes = plt.subplots(nrows, ncols, figsize=(side * ncols + 0.4, side * nrows + 0.3), squeeze=False)
     for idx, (ax, (name, counts)) in enumerate(zip(axes.ravel(), matrices.items())):
         pct = 100 * counts / counts.sum(axis=1, keepdims=True)
         ax.imshow(pct, cmap=st.SEQ_CMAP, vmin=0, vmax=100)
         for i in range(k):
             for j in range(k):
                 color = st.CELL_TEXT_STRONG if pct[i, j] >= st.CELL_STRONG_FROM else st.CELL_TEXT_WEAK
-                ax.text(j, i, f"{pct[i, j]:.0f}%", ha="center", va="center", fontsize=8, color=color)
+                ax.text(j, i, f"{pct[i, j]:.0f}%", ha="center", va="center", fontsize=cell_font, color=color)
         ax.set_title(name)
         ax.grid(False)
         ax.tick_params(length=0)
@@ -437,5 +439,84 @@ def shap_importance(table: pd.DataFrame, labels: dict[str, str], *, title: str =
         ax.set_title(title, loc="left")
     ax.legend(loc="lower right", title="classe")
     st.clean_axes(ax, grid="x")
+    fig.tight_layout()
+    return fig
+
+
+def shap_imc_direction(values: pd.DataFrame, labels: dict[str, str], *, top: int = 20, title: str = ""):
+    """SHAP por pessoa na direção do IMC (seaborn): eixo x = valor de SHAP (positivo = empurra para IMC maior),
+    eixo y = variáveis (as `top` de maior média de |SHAP|, a maior em cima). Cada ponto é uma pessoa do teste, colorida
+    pelo VALOR DA PRÓPRIA VARIÁVEL nela: frio = baixo, quente = alto; cinza = sem valor ou variável sem ordem.
+    Frio à esquerda e quente à direita = a variável se relaciona DIRETAMENTE com o IMC; o contrário, inversamente.
+
+    `values`: colunas feature, shap_imc e color (0..1 ou NaN; veja `evaluation.explain.color_values`).
+    """
+    import seaborn as sns
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import Normalize
+
+    from obesity.evaluation.explain import top_features
+
+    order = top_features(values, top)
+    data = values[values["feature"].isin(order)]
+    fig, ax = plt.subplots(figsize=(8.0, 0.32 * len(order) + 1.3))
+    ax.axvline(0, color=st.AXIS, linewidth=0.9, zorder=1)
+    common = {"x": "shap_imc", "y": "feature", "order": order, "size": 2.3, "jitter": 0.3, "linewidth": 0, "ax": ax}
+    gray = data[data["color"].isna()]
+    if not gray.empty:
+        sns.stripplot(data=gray, color=st.AXIS, alpha=0.7, zorder=2, **common)
+    colored = data[data["color"].notna()]
+    sns.stripplot(data=colored, hue="color", palette=st.VALUE_CMAP, hue_norm=(0, 1), legend=False, alpha=0.85, zorder=3, **common)
+
+    bar = fig.colorbar(ScalarMappable(Normalize(0, 1), st.VALUE_CMAP), ax=ax, ticks=[0, 1], fraction=0.025, pad=0.015, aspect=40)
+    bar.ax.set_yticklabels(["baixo", "alto"])
+    bar.set_label("valor da variável", color=st.INK_2)
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=0, labelsize=7.5)
+
+    ax.set_yticks(range(len(order)), [f"{n}  ·  {st.shorten(labels.get(n, ''), 34)}" for n in order], fontsize=7.6)
+    ax.set_ylabel("")
+    ax.set_xlabel("←  IMC menor        SHAP        IMC maior  →")
+    ax.xaxis.set_major_locator(MaxNLocator(7))
+    if title:
+        ax.set_title(title)
+    st.clean_axes(ax, grid="x")
+    fig.tight_layout()
+    return fig
+
+
+def shap_by_category(panels: list[tuple[str, pd.DataFrame, list[str]]], labels: dict[str, str], *, title: str = "",
+                     ncols: int = 2):
+    """SHAP na direção do IMC separado por categoria (seaborn), um painel por variável: cada ponto é uma pessoa e o
+    traço marca a média da categoria. Mostra o padrão das variáveis que ficam cinza no gráfico principal (sem ordem
+    natural ou com ausentes). Eixo x compartilhado entre os painéis.
+
+    `panels`: saída de `evaluation.explain.category_panels`.
+    """
+    import seaborn as sns
+
+    n = len(panels)
+    ncols = min(ncols, n)
+    nrows = math.ceil(n / ncols)
+    rows_h = [max(len(panels[i][2]) for i in range(r * ncols, min((r + 1) * ncols, n))) + 1.6 for r in range(nrows)]
+    fig, axes = plt.subplots(nrows, ncols, figsize=(5.6 * ncols, 0.27 * sum(rows_h) + 0.6), sharex=True, squeeze=False,
+                             gridspec_kw={"height_ratios": rows_h})
+    for ax, (name, data, order) in zip(axes.ravel(), panels):
+        ax.axvline(0, color=st.AXIS, linewidth=0.9, zorder=1)
+        sns.stripplot(data=data, x="shap_imc", y="category", order=order, color=st.BLUE, size=2.2, jitter=0.25,
+                      alpha=0.55, linewidth=0, ax=ax, zorder=2)
+        means = data.groupby("category")["shap_imc"].mean()
+        ys = [i for i, c in enumerate(order) if c in means.index]
+        ax.scatter([means[order[i]] for i in ys], ys, marker="|", s=260, linewidths=2.2, color=st.INK, zorder=3)
+        ax.set_title(f"{name}  ·  {st.shorten(labels.get(name, ''), 40)}", fontsize=8.5)
+        ax.set_ylabel("")
+        ax.set_xlabel("")
+        ax.tick_params(axis="y", labelsize=7.5)
+        st.clean_axes(ax, grid="x")
+    _hide_unused(axes, n)
+    for ax in axes[-1]:
+        ax.set_xlabel("←  IMC menor        SHAP        IMC maior  →")
+    if title:
+        fig.suptitle(title, x=0.01, ha="left", fontsize=9.5, fontweight="bold", color=st.INK)
     fig.tight_layout()
     return fig

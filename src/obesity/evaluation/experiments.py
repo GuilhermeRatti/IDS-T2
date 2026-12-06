@@ -1,6 +1,6 @@
 """Executor dos experimentos: validação cruzada nos folds salvos e treino final da melhor configuração.
 
-Fluxo (alvo: 3 classes de IMC, `Dataset.y3`; IMC, peso e altura nunca entram em X, veja `load_dataset`):
+Fluxo (alvo: uma tarefa de `targets.TARGET_TASKS`, padrão 3 classes; IMC, peso e altura nunca entram em X, veja `load_dataset`):
   1. `run_cv_config`: para cada fold da divisão salva, ajusta o pré-processamento (imputação, one-hot e
      StandardScaler) e o modelo SÓ no treino do fold, aplica-os na validação e guarda tudo.
   2. `best_configs`: a melhor configuração de cada modelo pela média do F1 macro nos folds.
@@ -34,6 +34,7 @@ import pandas as pd
 
 from obesity.data import spec
 from obesity.data.dataset import load_dataset
+from obesity.data.targets import DEFAULT_TASK, TARGET_3, TARGET_TASKS
 from obesity.evaluation import split as splitting
 from obesity.evaluation.metrics import PRIMARY_METRIC, compute_metrics, encode_target, summarize
 from obesity.models.estimators import make_pipeline, resolve_model_device
@@ -51,20 +52,39 @@ class ExperimentData:
     split: pd.DataFrame  # alinhada às linhas de X
     split_hash: str
     feature_set: str = spec.DEFAULT_FEATURE_SET  # chave de spec.FEATURE_SETS (quais colunas estão em X)
+    task: str = DEFAULT_TASK  # chave de targets.TARGET_TASKS (qual alvo e quais classes)
 
 
-def load_experiment_data(feature_set: str = spec.DEFAULT_FEATURE_SET) -> ExperimentData:
-    """Dataset (X sem IMC/peso/altura, alvo de 3 classes) + divisão salva, alinhados linha a linha."""
+def battery_name(feature_set: str = spec.DEFAULT_FEATURE_SET, task: str = DEFAULT_TASK) -> str:
+    """Nome da bateria (pasta em data/experiments e reports/experiments). O alvo de 3 classes mantém o nome antigo
+    (só o conjunto de variáveis: "full", "controllable"); as outras tarefas ganham sufixo: "full__6_extremes"."""
+    if task not in TARGET_TASKS:
+        raise KeyError(f"Tarefa desconhecida: {task} (opções: {', '.join(TARGET_TASKS)})")
+    return feature_set if task == DEFAULT_TASK else f"{feature_set}__{task}"
+
+
+def load_experiment_data(feature_set: str = spec.DEFAULT_FEATURE_SET, task: str = DEFAULT_TASK) -> ExperimentData:
+    """Dataset (X sem IMC/peso/altura) + alvo da tarefa + divisão salva, alinhados linha a linha.
+
+    A divisão é a MESMA para todas as tarefas: quem é teste continua teste, e cada fold continua o mesmo. Tarefas com
+    só algumas classes (ex.: "6_extremes") apenas deixam de fora as pessoas das outras classes.
+    """
+    t = TARGET_TASKS[task]
     ds = load_dataset(feature_set=feature_set)
     raw_split = splitting.load_split()
+    aligned = splitting.align(raw_split, ds.meta["SEQN"])
+    y = (ds.y3 if t.column == TARGET_3 else ds.y6).reset_index(drop=True)
+    keep = y.isin(t.classes).to_numpy()
+    y = y[keep].cat.remove_unused_categories()  # mantém a ordem (menor -> maior IMC); códigos 0..k-1
     return ExperimentData(
-        X=ds.X,
-        y=encode_target(ds.y3),
-        classes=[str(c) for c in ds.y3.cat.categories],
-        seqn=ds.meta["SEQN"].to_numpy(),
-        split=splitting.align(raw_split, ds.meta["SEQN"]),
+        X=ds.X.reset_index(drop=True)[keep].reset_index(drop=True),
+        y=encode_target(y),
+        classes=[str(c) for c in y.cat.categories],
+        seqn=ds.meta["SEQN"].to_numpy()[keep],
+        split=aligned[keep].reset_index(drop=True),
         split_hash=splitting.split_hash(raw_split),
         feature_set=feature_set,
+        task=task,
     )
 
 
@@ -123,7 +143,8 @@ def _write_config(directory: Path, data: ExperimentData, model: str, params: Map
         "params": dict(params),
         "config_id": config_id(params),
         "device": device,
-        "target": "Target_3",
+        "target": TARGET_TASKS[data.task].column,
+        "task": data.task,
         "classes": data.classes,
         "split_hash": data.split_hash,
         "feature_set": data.feature_set,
@@ -147,6 +168,11 @@ def _feature_set_of(config: Mapping) -> str:
     return config.get("feature_set", spec.DEFAULT_FEATURE_SET)
 
 
+def _task_of(config: Mapping) -> str:
+    # Baterias anteriores às tarefas não gravavam o campo e eram todas de 3 classes
+    return config.get("task", DEFAULT_TASK)
+
+
 def _check_same_split(directory: Path, data: ExperimentData) -> None:
     config_path = directory / "config.json"
     if not config_path.exists():
@@ -159,6 +185,8 @@ def _check_same_split(directory: Path, data: ExperimentData) -> None:
         )
     if _feature_set_of(config) != data.feature_set:
         raise RuntimeError(f"{directory} é do conjunto de variáveis {_feature_set_of(config)}, não {data.feature_set}")
+    if _task_of(config) != data.task:
+        raise RuntimeError(f"{directory} é da tarefa {_task_of(config)}, não {data.task}")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -230,6 +258,7 @@ def collect_cv_results(root: Path, split_hash: str | None = None) -> pd.DataFram
                     "device": config["device"],
                     "split_hash": config["split_hash"],
                     "feature_set": _feature_set_of(config),
+                    "task": _task_of(config),
                     "fold": int(fold_file.parent.name.removeprefix("fold_")),
                     **_read_json(fold_file),
                 }
@@ -237,8 +266,9 @@ def collect_cv_results(root: Path, split_hash: str | None = None) -> pd.DataFram
     results = pd.DataFrame(rows)
     if not results.empty and results["split_hash"].nunique() > 1:
         raise RuntimeError(f"Resultados de divisões diferentes em {root}: {sorted(results['split_hash'].unique())}")
-    if not results.empty and results["feature_set"].nunique() > 1:
-        raise RuntimeError(f"Conjuntos de variáveis misturados em {root}: {sorted(results['feature_set'].unique())}")
+    for column, what in (("feature_set", "Conjuntos de variáveis"), ("task", "Tarefas (alvos)")):
+        if not results.empty and results[column].nunique() > 1:
+            raise RuntimeError(f"{what} misturados em {root}: {sorted(results[column].unique())}")
     return results
 
 
@@ -289,11 +319,13 @@ def final_test_blockers(per_fold: pd.DataFrame, root: Path, grids: Mapping[str, 
     return problems
 
 
-def write_final_test_lock(best: pd.DataFrame, split_hash_: str, root: Path, feature_set: str = spec.DEFAULT_FEATURE_SET) -> Path:
+def write_final_test_lock(best: pd.DataFrame, split_hash_: str, root: Path, feature_set: str = spec.DEFAULT_FEATURE_SET,
+                          task: str = DEFAULT_TASK) -> Path:
     lock = {
         "finished_at": datetime.now().isoformat(timespec="seconds"),
         "split_hash": split_hash_,
         "feature_set": feature_set,
+        "task": task,
         "configs": dict(zip(best["model"], best["config_id"])),
     }
     path = final_test_lock_path(root)

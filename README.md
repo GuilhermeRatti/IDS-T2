@@ -28,10 +28,12 @@ O relatório abre no **tema escuro**; o botão no canto superior direito alterna
 | `obesity report` | gera `reports/data_overview.html` e `reports/figures/*.png` |
 | `obesity explain DBQ700` | mostra o que a variável significa e seus códigos oficiais |
 | `obesity split` | sorteia, **uma única vez e sem seed**, teste (30%) + 5 folds no treino (70%) → `data/splits/split.csv` |
+| `obesity cv --target 6_extremes` | as mesmas etapas com outra tarefa: `3` (padrão), `6_extremes`, `6_four` ou `6` (6 classes OMS); cada uma é uma bateria |
 | `obesity cv` | treina cada configuração de cada modelo (`models/grids.py`) nos 5 folds → `data/experiments/<conjunto>/cv/` (pula as já feitas) |
 | `obesity test` | **uma única vez, no fim**: melhor configuração de cada modelo (F1 macro médio), treino nos 70%, avaliação nos 30% → `data/experiments/<conjunto>/test/` (recusa com a grade incompleta ou se já tiver rodado) |
 | `obesity analyze` | boxplots (seaborn) + Friedman/Wilcoxon; no teste: F1, matrizes de confusão e McNemar → `reports/experiments/<conjunto>/` |
-| `obesity shap` | SHAP dos modelos finais (já avaliados no teste) em 1.000 pessoas do teste: importância de cada variável por classe → `reports/experiments/<conjunto>/figures/shap_<modelo>.png` |
+| `obesity shap` | SHAP dos modelos finais (já avaliados no teste) em 1.000 pessoas do teste: importância de cada variável por classe → `reports/experiments/<conjunto>/figures/shap_<modelo>.png` e `shap_imc_<modelo>.png` (direção do IMC) |
+| `obesity shap-plots` | só redesenha os gráficos de SHAP na direção do IMC a partir dos valores gravados |
 | `python -m pytest -q` | roda os testes |
 
 `cv`, `test`, `shap` e `analyze` aceitam `--features full|controllable` (padrão `full`): cada conjunto de variáveis (`spec.FEATURE_SETS`) é uma

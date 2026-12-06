@@ -152,3 +152,108 @@ def save_result(result: ShapResult, directory: Path, info: dict) -> Path:
     (directory / f"{result.model}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
 
+
+
+def load_values(directory: Path, model: str) -> tuple[pd.DataFrame, dict]:
+    """Valores gravados por `save_result`: (formato longo SEQN/feature/class/shap, metadados do json)."""
+    meta = json.loads((directory / f"{model}.json").read_text(encoding="utf-8"))
+    return pd.read_parquet(directory / f"{model}.parquet"), meta
+
+
+def imc_direction(long: pd.DataFrame, classes: list[str]) -> pd.DataFrame:
+    """SHAP na direção do IMC: efeito de cada variável na CLASSE DE IMC ESPERADA (Σ índice da classe × saída da classe).
+
+    Com as classes ordenadas (Normal/abaixo = 0, Sobrepeso = 1, Obesidade = 2), a classe esperada é P(Sobrepeso) +
+    2·P(Obesidade). Como o SHAP é aditivo na saída, o SHAP dessa combinação é a mesma combinação dos SHAP por classe.
+    Positivo = a variável empurra a pessoa para um IMC maior; negativo, para um IMC menor. Devolve SEQN, feature, shap_imc.
+    """
+    weights = {c: i for i, c in enumerate(classes)}
+    out = long.assign(shap_imc=long["shap"] * long["class"].map(weights))
+    return out.groupby(["SEQN", "feature"], as_index=False, sort=False)["shap_imc"].sum()
+
+
+# --- Cor do gráfico de SHAP: valor da própria variável (frio = baixo, quente = alto) -------------------------------------
+# "Alto" precisa significar "mais daquilo que a pergunta mede", e os códigos do CDC nem sempre seguem essa ordem.
+NOMINAL_FOR_COLOR = ("RIAGENDR", "RIDRETH1", "DMDMARTL", "DR1DRSTZ")  # sem ordem natural: pontos cinza
+COLOR_RECODE = {
+    "DBQ700": {1: 4, 2: 3, 3: 2, 4: 1, 5: 0},  # 1=excelente ... 5=ruim -> alto = dieta mais saudável
+    "SMQ040": {1: 2, 2: 1, 3: 0},  # todo dia > alguns dias > não fuma -> alto = fuma mais
+    "DIQ010": {2: 0, 3: 1, 1: 2},  # não < limítrofe < sim -> alto = diabetes
+    "DBQ197": {0: 0, 1: 1, 2: 2, 3: 3},  # frequência de leite; 4 = "variou" não tem lugar na escala -> cinza
+}
+YES_NO = {1: 1, 2: 0}  # binárias do CDC: 1 = Sim, 2 = Não -> alto = Sim
+
+
+def color_values(X: pd.DataFrame) -> pd.DataFrame:
+    """Valor de cada variável na escala 0 (baixo) .. 1 (alto) para colorir o SHAP; NaN = sem cor (cinza).
+
+    Recodifica antes (veja `COLOR_RECODE`, `YES_NO`) e escala por variável entre os percentis 5 e 95 (valores além
+    disso saturam), para um extremo raro não deixar todo o resto da mesma cor.
+    """
+    from obesity.data import spec
+
+    out = {}
+    for name in X.columns:
+        col = X[name].astype(float)
+        if name in NOMINAL_FOR_COLOR:
+            col = col * np.nan
+        elif name in COLOR_RECODE:
+            col = col.map(COLOR_RECODE[name])
+        elif (var := spec.get_variable(name)) is not None and var.kind == spec.KIND_BINARY:
+            col = col.map(YES_NO)
+        valid = col.dropna()
+        if valid.empty:
+            out[name] = col
+            continue
+        lo, hi = valid.quantile(0.05), valid.quantile(0.95)
+        if hi <= lo:
+            lo, hi = valid.min(), valid.max()
+        out[name] = ((col - lo) / (hi - lo)).clip(0, 1) if hi > lo else col * 0 + 0.5
+    return pd.DataFrame(out, index=X.index)
+
+
+# --- SHAP por categoria: onde o gráfico principal fica cinza --------------------------------------------------------------
+MISSING_LABEL = "sem resposta"
+PRESENT_LABEL = "com valor"
+
+
+def top_features(values: pd.DataFrame, top: int = 20) -> list[str]:
+    """Variáveis de maior média de |SHAP na direção do IMC|, da maior para a menor (`values`: feature, shap_imc)."""
+    return values.groupby("feature")["shap_imc"].apply(lambda s: s.abs().mean()).sort_values(ascending=False).index[:top].tolist()
+
+
+def category_panels(values: pd.DataFrame, X: pd.DataFrame, seqn, book: dict, features: list[str],
+                    min_missing: float = 0.05, max_panels: int = 8) -> list[tuple[str, pd.DataFrame, list[str]]]:
+    """Painéis do SHAP por categoria para as variáveis de `features` que ficam cinza no gráfico principal:
+    sem ordem natural (`NOMINAL_FOR_COLOR`) ou com pelo menos `min_missing` de ausentes entre as pessoas explicadas.
+
+    Categoria de cada pessoa: o rótulo oficial do código (codebook) nas variáveis não numéricas, "com valor" nas numéricas
+    e "sem resposta" nos ausentes (para o modelo, a ausência é uma coluna própria: imputação + indicador).
+    Devolve [(variável, DataFrame com category e shap_imc, ordem das categorias)].
+    """
+    from obesity.data import codebook, spec
+
+    raw = X.set_axis(pd.Index(seqn, name="SEQN"))
+    panels = []
+    for name in features:
+        sub = values[values["feature"] == name]
+        x = raw.loc[sub["SEQN"].to_numpy(), name].to_numpy(dtype=float)
+        missing = np.isnan(x)
+        if name not in NOMINAL_FOR_COLOR and missing.mean() < min_missing:
+            continue
+        var = spec.get_variable(name)
+        if var is not None and var.kind != spec.KIND_NUMERIC:
+            names = codebook.value_labels(book.get(name))
+            codes = sorted(set(x[~missing]))
+            label = {c: (names.get(c) or f"{c:g}")[:30] for c in codes}
+            order = list(dict.fromkeys(label[c] for c in codes))
+            category = [MISSING_LABEL if np.isnan(v) else label[v] for v in x]
+        else:
+            order = [PRESENT_LABEL]
+            category = np.where(missing, MISSING_LABEL, PRESENT_LABEL)
+        if missing.any():
+            order.append(MISSING_LABEL)
+        panels.append((name, pd.DataFrame({"category": category, "shap_imc": sub["shap_imc"].to_numpy()}), order))
+        if len(panels) == max_panels:
+            break
+    return panels

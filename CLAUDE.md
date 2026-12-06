@@ -29,6 +29,13 @@ do PDF continua valendo, com uma exceção: a etapa "separar dados sintéticos d
    `full` = todas as 55 variáveis (bateria original); `controllable` = 39 variáveis que a pessoa controla (alimentação, atividade física,
    sono, tabaco/álcool; fora demografia, histórico familiar, condições médicas, saúde mental, plano de saúde e `DR1DRSTZ`).
    Novo conjunto = entrada em `spec.FEATURE_SETS` (nunca lista de colunas fora da spec).
+   **Baterias por tarefa (alvo)** (`targets.TARGET_TASKS`, opção `--target` em `cv`/`test`/`shap`/`shap-plots`/`analyze`): `3` (padrão,
+   3 classes clínicas; mantém os nomes `full`/`controllable`), `6_extremes` (só Insufficient_Weight × Obesity_III), `6_four`
+   (Insufficient_Weight, Normal_Weight, Obesity_II, Obesity_III) e `6` (as 6 classes OMS). Bateria = `<conjunto>__<tarefa>`
+   (`experiments.battery_name`, ex.: `full__6_extremes`). MESMA divisão: as pessoas das classes fora da tarefa só saem; partição e
+   fold de quem fica não mudam. Classes viram 0..k-1 na ordem do IMC (QWK trata classes não vizinhas no IMC como vizinhas).
+   Com poucas classes desbalanceadas o chute uniforme não dá 1/k de F1: em `6_extremes` (393 abaixo do peso × 1.690 obesos III
+   no treino) o Dummy fica em ~0,46.
 5. **Análise:** validação cruzada (5 folds) → boxplots seaborn (intra-modelo: configs de um modelo; inter-modelo: melhor config de cada
    modelo), Friedman e Wilcoxon pareado com Holm (com 5 folds o Wilcoxon bilateral nunca fica abaixo de p = 0,0625).
    Teste (UM resultado por modelo, sem folds: nada de boxplot nem intervalo) → F1 macro direto de cada modelo, matrizes de confusão
@@ -37,7 +44,16 @@ do PDF continua valendo, com uma exceção: a etapa "separar dados sintéticos d
    é overfitting indireto. Toda decisão (configurações, modelos, grade) sai só da validação cruzada. `obesity test` recusa rodar enquanto
    faltar alguma configuração da grade e, depois de concluído, grava `data/experiments/<conjunto>/test/test_done.json` e passa a recusar sempre (uma trava por bateria).
    Nunca contorne essa trava, nem leia/inspecione as linhas de teste em análises exploratórias, sem pedido explícito da equipe.
-7. **SHAP** (`obesity shap`, pedido da equipe; `evaluation/explain.py`): explica os modelos FINAIS já avaliados (exige `test_done.json`),
+7. **SHAP na direção do IMC** (`shap_imc_<modelo>.png`, seaborn): SHAP da classe de IMC ESPERADA (Σ índice da classe × SHAP da classe,
+   válido porque o SHAP é aditivo); x = valor (positivo = empurra para IMC maior), y = variáveis; cor = VALOR DA PRÓPRIA VARIÁVEL
+   (`style.VALUE_CMAP`, azul baixo -> vermelho alto): frio à esquerda e quente à direita = relação direta com o IMC; o inverso, inversa.
+   `explain.color_values` recodifica antes de colorir (binárias 1=Sim -> alto; DBQ700 invertida: alto = dieta mais saudável; SMQ040:
+   alto = fuma mais; DIQ010: não < limítrofe < sim) e deixa cinza as sem ordem (sexo, raça, estado civil, DR1DRSTZ) e os ausentes.
+   O cinza é mostrado à parte em `shap_cat_<modelo>.png` (`explain.category_panels`): um painel por variável do top 20 que seja sem
+   ordem ou tenha ≥ 5% de ausentes, com o SHAP por categoria (rótulo do codebook; "com valor"/"sem resposta") e a média de cada uma.
+   Para o modelo, nominal = one-hot e ausente = imputação + coluna indicadora, por isso não cabem na escala baixo -> alto.
+   No SVM a saída é a classe prevista (one-hot), então a escala é maior que a dos modelos com probabilidade: não compare escalas.
+8. **SHAP** (`obesity shap`, pedido da equipe; `evaluation/explain.py`): explica os modelos FINAIS já avaliados (exige `test_done.json`),
    em 1.000 pessoas do teste com fundo de 100 do treino, sem treinar nem escolher nada. `PermutationExplainer` sobre o pipeline inteiro,
    então a importância sai nas variáveis da spec (não nas colunas de one-hot). Saída: probabilidade; no SVM (treinado sem
    probabilidades), a classe prevista em one-hot. Dummy fica de fora. Custo ~2 s/pessoa somando os 6 modelos (o KNN é metade).
@@ -50,6 +66,8 @@ em X**. Peso+altura servem só como modelo "teto" de referência (`Dataset.X_cei
 
 1. **Tudo em módulos Python (`.py`), nunca em notebooks.** Notebooks (`.ipynb`) não são código do projeto. `Teste_Dados_2.ipynb`
    é o playground legado: serve de referência histórica, não deve ser estendido nem importado.
+   Exceção pedida pela equipe: `experimentos.ipynb` é a versão autocontida e simplificada do projeto para entrega (não importa o
+   pacote; Dummy, RF, SVM e MLP; 5 experimentos; divisão própria em `data/notebook/divisao.csv`). Mudou a metodologia ou os dados? Atualize-o também.
 2. **Altamente modular e fácil de manter:** um módulo = uma responsabilidade; funções pequenas e puras quando possível
    (recebem DataFrame, devolvem DataFrame); sem estado global; sem caminhos escritos "na mão" (use `obesity.paths`).
 3. **Spec declarativa como fonte única de verdade:** quais ciclos/módulos/variáveis usamos, tipo, grupo temático, papel e códigos
@@ -75,6 +93,7 @@ em X**. Peso+altura servem só como modelo "teto" de referência (`Dataset.X_cei
 IDS-T2/
 ├── CLAUDE.md / README.md / pyproject.toml / .gitignore
 ├── Teste_Dados_2.ipynb          playground legado (somente referência)
+├── experimentos.ipynb           notebook autocontido de entrega (download → experimentos → SHAP), executado em ordem
 ├── src/obesity/                 pacote Python (instalado com `pip install -e .`)
 │   ├── paths.py                 TODOS os caminhos (ROOT, data/, reports/, artefatos)
 │   ├── cli.py, __main__.py      comando `obesity <download|build|report|explain|all>`
@@ -127,6 +146,7 @@ uv venv .venv && uv pip install -e ".[dev]"      # ou: python -m venv .venv && p
 .venv/bin/obesity test            # UMA vez, no fim: melhor config de cada modelo, treino 70% -> teste 30% (trava: grade completa; não repete)
 .venv/bin/obesity analyze         # boxplots + Friedman/Wilcoxon; teste: F1, confusão, McNemar -> reports/experiments/<conjunto>/
 .venv/bin/obesity shap            # SHAP dos modelos finais no teste -> figures/shap_<modelo>.png, tables/shap_importance.csv (--rows, --background)
+.venv/bin/obesity shap-plots      # só redesenha shap_imc_<modelo>.png (seaborn) a partir dos valores gravados, sem recalcular
                                   # cv/test/shap/analyze: --features full|controllable (padrão full)
 .venv/bin/python -m pytest -q
 ```
@@ -188,6 +208,10 @@ Rede neural, SVM e ResNet empatam no teste (McNemar com Holm); as técnicas de t
 Essa é a bateria `full` (artefatos movidos para `data/experiments/full/` e `reports/experiments/full/` em 2026-12-04).
 **Bateria `controllable`** (39 variáveis de hábitos): CV completa em 2026-12-04 (108 configs); F1 macro na validação: ResNet 0,434, rede neural 0,431,
 MLP 0,426, SVM 0,422, RF 0,420, KNN 0,396, Dummy 0,333 (cerca de 0,07 abaixo de `full`). Teste dela **ainda não usado** (aguarda decisão da equipe).
+**Baterias de 6 classes** (`full`, 55 variáveis; CV completa em 2026-12-06, 108 configs cada; teste ainda NÃO usado). F1 macro na
+validação (melhor config): `full__6_extremes` ResNet 0,776, rede neural 0,775, SVM 0,759, MLP 0,757, RF 0,743, KNN 0,645, Dummy 0,457;
+`full__6_four` ResNet 0,402, rede 0,396, MLP 0,388, SVM 0,385, RF 0,358, KNN 0,323, Dummy 0,212; `full__6` ResNet 0,270, rede 0,264,
+MLP 0,256, SVM 0,255, RF 0,223, KNN 0,212, Dummy 0,147. Nas três, ResNet ≈ rede neural (empate) > MLP ≈ SVM > RF > KNN.
 **SHAP da bateria `full`** (2026-12-04, 1.000 pessoas do teste, ~25 min, o KNN leva metade): nos 6 modelos o topo é BPQ020 (hipertensão), RIDRETH1 (raça),
 DBQ700 (autoavaliação da dieta), sexo, idade, SMQ040 e DIQ010. O SVM explica a classe prevista (0/1), então a escala dele é ~2,5× maior: compare a ORDEM
 entre os modelos, não o valor. No SVM, 1 das 1.000 pessoas não fecha a aditividade (fronteira de decisão em float32 na GPU, a classe muda com o lote).
